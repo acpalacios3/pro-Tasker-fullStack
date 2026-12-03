@@ -1,6 +1,6 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
-import { createProject, getProjectsall, getProject } from "../controllers/projectController.js";
+import { createProject, getProjectsall, getProject, updateProject } from "../controllers/projectController.js";
 
 const router = express.Router();
 
@@ -15,5 +15,8 @@ router.get("/", getProjectsall);
 
 //GET /api/projects/:id - GET projects by Id
 router.get("/:id", getProject);
+
+//PUT /api/projects/:id - update projects by Id
+router.put("/:id", updateProject);
 
 export default router;
