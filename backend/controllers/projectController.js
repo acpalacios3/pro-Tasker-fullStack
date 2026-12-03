@@ -1,3 +1,4 @@
+import { json } from "express";
 import Project from "../models/Project.js";
 
 
@@ -104,3 +105,40 @@ export const updateProject = async (req, res) => {
         });
     }
 };
+
+// If the user is the owner, delete the project
+// If the user is not the owner, return a 403 Forbidden status with an appropriate error message.
+// DELETE /api/project/:id - Delete a project 
+export const deleteProject = async (req, res) => {
+    try {
+
+        //find the project by its Id 
+        const project = await Project.findById(req.params.id);
+        
+        //check if project exists
+        if (!project) {
+            return res.status(404).json({ message: 'No project found with this id!' });
+        }
+
+        //  This needs an authorization check
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: 'User is not authorized to delete this Project'
+            });
+        }
+
+        // If the user is the owner, delete the project
+        await Project.findByIdAndDelete(req.params.id);
+
+        return res.status(200).json({ 
+            message: 'Project deleted!' 
+        });
+
+    } catch (error) {
+        console.error(error);
+       return res.status(500).json({
+            message: "Error deleting project"
+        });
+    }
+};
+
