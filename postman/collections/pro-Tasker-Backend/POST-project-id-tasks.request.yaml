@@ -5,9 +5,9 @@ body:
   type: json
   content: "{\r
 
-    \    \"title\": \"Create CRUD \",\r
+    \    \"title\": \"Create Authorization \",\r
 
-    \    \"description\": \"implement request HTTP POST, GET,PUT, DELETE for projects \",\r
+    \    \"description\": \"implement Authorization in project\",\r
 
     \    \"status\": \"To Do\",\r
 
