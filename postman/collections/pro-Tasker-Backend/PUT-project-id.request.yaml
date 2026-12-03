@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://localhost:3001/api/projects/6b11b28327c23eaebe3de5f7
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \"name\": \"My project 3 put-update\",\r
+
+    \"description\": \"Project 3 - Bob-put-update\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0dq8}}"
+examples: .resources/PUT-project-id.resources/examples
+order: 6000

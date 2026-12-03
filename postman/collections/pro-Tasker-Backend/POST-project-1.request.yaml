@@ -6,9 +6,9 @@ body:
   type: json
   content: "{\r
 
-    \"name\": \"My project 1\",\r
+    \"name\": \"My project 4\",\r
 
-    \"description\": \"Project 1 - Bob\"\r
+    \"description\": \"Project 4 - Bob\"\r
 
     }"
 auth:

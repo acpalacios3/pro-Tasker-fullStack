@@ -1,4 +1,8 @@
 $kind: http-request
-url: ""
+url: http://localhost:3001/api/projects/6b11b27827c23eaebe3de5f6
 method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0dq8}}"
 order: 5000

@@ -112,11 +112,21 @@ http://localhost:3001
 
 * Projects:
 
-- POST /api/projects (ok)
-- GET /api/projects (ok)
+- POST /api/projects  (ok)
+    Create a new project. The owner’s ID must be taken from the req.user object (provided by the auth middleware)
+    and saved with the new project .
+
+- GET-all /api/projects (ok)
+    Get all projects owned by the currently logged-in user
+
 - GET /api/projects/:id (ok)
-- PUT /api/projects/:id
+    Get a single project by its ID. This must be protected by an ownership check—a user can only get a project they own.
+    
+- PUT /api/projects/:id (ok)
+    Update a project. Also protected by an ownership check.
+
 - DELETE /api/projects/:id
+    Delete a project. Also protected by an ownership check.
 
 * Tasks:
 
@@ -132,7 +142,6 @@ http://localhost:3001
 - Testing screens are located in the 'images-tester-postman' folder.
 
 
-<!-- ================================================================================================================================================================== -->
 
 ## 2. FRONTEND
 
@@ -142,7 +151,7 @@ Frontend (React + Vite)
 
 ## Structure:
 
-```text
+```
 * src/
         * componenets:
             - NavBar
@@ -157,7 +166,7 @@ Frontend (React + Vite)
             - Login
             - ProjectTasks
             * styles/ index.css
-```"
+```
 
 * App.jsx
 * main.jsx
