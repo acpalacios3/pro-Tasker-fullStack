@@ -83,3 +83,50 @@ export const getProjectTasks = async (req, res) => {
     }
 };
 
+
+
+// GET /api/projects/:projectId/tasks/:taskId
+// Get a specific task from a project
+export const getTask = async (req, res) => {
+    try {
+        // Find the project by ID
+        const project = await Project.findById(req.params.projectId);
+
+        // Check if the project exists
+        if (!project) {
+            return res.status(404).json({
+                message: "Project not found."
+            });
+        }
+
+        // Check if the logged-in user owns the project
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to access this Project."
+            });
+        }
+
+        // Find the task inside this project
+        const task = await Task.findOne({
+            _id: req.params.taskId,
+            project: project._id
+        });
+
+        // Check if the task exists
+        if (!task) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        // Return the task
+        res.status(200).json(task);
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: err.message
+        });
+    }
+};
+
