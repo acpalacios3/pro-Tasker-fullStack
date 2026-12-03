@@ -1,10 +1,53 @@
 import jwt from "jsonwebtoken";
 
 const secret = process.env.JWT_SECRET; // Secret key used to sign and verify JWT tokens
-const expiration = "150h"; // Token expiration
+const expiration = "48h"; // Token expiration
+
+
+// Middleware to verify the JWT when the user tries to access a protected route.
+export function authMiddleware(req, res, next) {
+
+    // Get the token
+    let token = req.body?.token || req.query?.token || req.headers.authorization;
+
+    // IF Get the token from the Authorization header
+    if (req.headers.authorization) {
+
+        // Extract the token from the "Bearer <token>" format.
+        // pop() returns the last element of the array.
+        // trim() removes any extra whitespace.
+        token = token.split(" ").pop().trim();
+    }
+
+    // If no token is provided, deny access
+    if (!token) {
+        return res
+            .status(401)
+            .json({ message: "You must be logged in to do that." });
+    }
+
+    try {
+
+        // Verify the token using the secret key.
+        // maxAge checks that the token is not older than expiration hours.
+        const { data } = jwt.verify(token, secret, { maxAge: expiration });
+
+        // attach the decoded user information to the request
+        // Other routes can access this information through req.user
+        req.user = data;
+
+    } catch {
+        console.log("Invalid token");
+        return res.status(401).json({ message: "Invalid token." });
+    }
+    // continue to the next middleware or route handler
+    next();
+}
+
 
 
 // Generate a JWT (JSON Web Token) for an authenticated user
+// signToken() generates a token when the user signs up or logs in.
 export function signToken({ username, email, _id }) {
 
     //  create the information that will be stored inside the token
