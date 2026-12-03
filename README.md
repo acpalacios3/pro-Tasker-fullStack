@@ -91,7 +91,7 @@ http://localhost:3001
     - status ("To Do", "In Progress", "Done")
     - dueDate
     - project 
-    - createBy
+    - createdBy
     - createdAt (date)
 
 ### Authentication and Authorization (ok)
@@ -110,27 +110,29 @@ http://localhost:3001
 
 ### CRUD 
 
-* Projects:
+### Projects:
 
-- POST /api/projects  (ok)
-    Create a new project. The owner’s ID must be taken from the req.user object (provided by the auth middleware)
+* POST /api/projects  (ok)
+    - Create a new project. The owner’s ID must be taken from the req.user object (provided by the auth middleware)
     and saved with the new project .
 
-- GET-all /api/projects (ok)
-    Get all projects owned by the currently logged-in user
+* GET-all /api/projects (ok)
+    - Get all projects owned by the currently logged-in user
 
-- GET /api/projects/:id (ok)
-    Get a single project by its ID. This must be protected by an ownership check—a user can only get a project they own.
+* GET /api/projects/:id (ok)
+    - Get a single project by its ID. This must be protected by an ownership check—a user can only get a project they own.
     
-- PUT /api/projects/:id (ok)
-    Update a project. Also protected by an ownership check.
+* PUT /api/projects/:id (ok)
+    - Update a project. Also protected by an ownership check.
 
-- DELETE /api/projects/:id
-    Delete a project. Also protected by an ownership check.
+* DELETE /api/projects/:id(ok)
+    - Delete a project. Also protected by an ownership check.
 
-* Tasks:
+### Tasks:
 
-- POST /api/projects/:projectId/tasks
+* POST /api/projects/:projectId/tasks(ok)
+    - Create a new task for a specific project. Before creating the task, you must verify that the logged-in user owns the project specified by :projectId.
+
 - GET /api/tasks
 - GET /api/projects/:projectId/tasks
 - PUT /api/tasks/:id
@@ -180,7 +182,7 @@ Frontend (React + Vite)
     - Oxlint
 
 - npm run dev
-    The server runs at:
+- The server runs at:
     http://localhost:5173
 
 ### 2. Backend Development Plan

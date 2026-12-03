@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import './config/connection.js'
 import userRoutes from "./routes/userRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js"
+import taskRoutes from "./routes/taskRoutes.js"
 
 
 const app = express();
@@ -14,6 +15,7 @@ app.use(express.json());
 // User routes
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api", taskRoutes);
 
 app.get("/", (req, res) => {
   res.send("Welcome to our Pro tasker Full Stack - BACKEND!");

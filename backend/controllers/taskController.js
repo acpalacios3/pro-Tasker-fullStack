@@ -1,0 +1,48 @@
+import Task from "../models/Task.js";
+import Project from "../models/Project.js";
+
+// POST /api/projects/:projectId/tasks
+// Create a new task inside a project
+export const createTask = async (req, res) => {
+
+    try {
+        // Find the project by ID
+        const project = await Project.findById(req.params.projectId);
+
+        // Check if the project exists
+        if (!project) {
+            return res.status(404).json({
+                message: "Project not found."
+            });
+        }
+
+        // Check if the logged-in user owns the project
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to create tasks in this Project."
+            });
+        }
+
+        // Get task information from request body
+        const { title, description, status, dueDate } = req.body;
+
+        // Create a new task and relate it with the project
+        const task = await Task.create({
+            title,
+            description,
+            status,
+            dueDate,
+            project: project._id,
+            createdBy: req.user._id
+        });
+
+        // Return the created task
+        res.status(201).json(task);
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: err.message
+        });
+    }
+};
