@@ -133,10 +133,12 @@ http://localhost:3001
 * POST /api/projects/:projectId/tasks(ok)
     - Create a new task for a specific project. Before creating the task, you must verify that the logged-in user owns the project specified by :projectId.
 
-- GET-all /api/projects/:projectId/tasks(ok)
+* GET-all /api/projects/:projectId/tasks(ok)
   - Get all the tasks of a project
-  
-- GET /api/projects/:projectId/tasks/:taskId
+
+* GET /api/projects/:projectId/tasks/:taskId (ok)
+- Get a specific task from a project  
+
 - PUT /api/tasks/:id
 - DELETE /api/tasks/:id
 
