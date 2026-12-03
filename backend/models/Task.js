@@ -24,7 +24,11 @@ const taskSchema = new mongoose.Schema({
         ref: "Project",
         required: true
     },
-    
+    createBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
     createdAt: {
         type: Date,
         default: Date.now

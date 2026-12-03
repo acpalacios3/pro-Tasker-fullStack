@@ -19,3 +19,53 @@ export const createProject = async (req, res) => {
         });
     }
 };
+
+// Get all projects belonging to the logged-in user
+export const getProjectsall = async (req, res) => {
+    try {
+        // Find projects owned by the authenticated user
+        const projects = await Project.find({
+            owner: req.user._id
+        });
+
+        return res.status(200).json(projects);
+
+    } catch (err) {
+        console.error(err);
+
+        return res.status(500).json({
+            message: "Error retrieving projects."
+        });
+    }
+};
+
+
+//return the projects where the user field matches the _id of the currently authenticated user (req.user._id).
+// GET /api/project/id 
+
+ export const getProject = async (req, res) => {
+
+    try {
+
+        // find project by ID
+        const project = await Project.findById(req.params.id);
+
+        //check if the project exists
+        if (!project) {
+            return res.status(404).json({ message: 'No Project found with this id!' });
+
+        }
+        // check if the logged-in user owns the project        
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ message: 'User is not authorized to access this Project.' });
+        }
+
+        return res.status(200).json(project);
+
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({
+            message: "Error retrieving project."
+        });
+    }
+};

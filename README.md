@@ -21,7 +21,8 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
 
 1. Backend (Node.js + Express) - Database (MongoDB Atlas + Mongoose)
 
-### Structure:
+### Structure:(ok)
+
 * config /connection.js
 * controllers:
     - userController.js
@@ -43,17 +44,15 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
   - .env.example
 * package.json  (Dependencies)
 * create server.js file
-- create .env file and and add the necessary environmment variables, for example:
-    # Replace with your MongoDB Atlas connection string
-    MONGO_URI = 
-    # Choose a long, random string for your JWT secret
-    JWT_SECRET = 
-    # Add our frontend origin url
-     CLIENT_ORIGIN = 
+* create .env file and and add the necessary environmment variables, for example:
+    
+    - MONGO_URI = Replace with your MongoDB Atlas connection string
+    - JWT_SECRET = Choose a long, random string for your JWT secret
+    - CLIENT_ORIGIN = Add our frontend origin url
 
 - create .gitgnore file (add the directories or files that should be ignored so they are not uploaded to the GitHub repository)
 
-### Configuration
+### Configuration (ok)
 * Installation:
 - npm init -y
 - Change type in package.json to "module"
@@ -72,40 +71,39 @@ http://localhost:3001
 
 ### Backend Development Plan
 
-### Data Models
+### Data Models (ok)
 
 * User:
-- username
-- email
-- password
+    - username
+    - email
+    - password
 
 * Project:
-- name
-- description
-- owner
-- collaborators
-- createdAt (date)
-
+    - name
+    - description
+    - owner
+    - collaborators
+    - createdAt (date)
 
 * Task:
-- title
-- description
-- status ("To Do", "In Progress", "Done")
-- dueDate
-- project 
-- createBy
-- createdAt (date)
+    - title
+    - description
+    - status ("To Do", "In Progress", "Done")
+    - dueDate
+    - project 
+    - createBy
+    - createdAt (date)
 
-### Authentication and Authorization
+### Authentication and Authorization (ok)
 
-2.1	User registration.
-2.2	Password hashing with bcrypt.
-2.3	Login.
-2.4	JWT generation.
-2.5	Authentication middleware.
-2.6 Protection of private routes.
-2.7 Ownership-based authorization.
-2.8 Implement ar Endpoint:
+- User registration.
+- Password hashing with bcrypt.
+- Login.
+- JWT generation.
+- Authentication middleware.
+- Protection of private routes.
+- Ownership-based authorization.
+- Implement ar Endpoint:
 
     - POST /api/users/register
     - POST /api/users/login
@@ -114,9 +112,9 @@ http://localhost:3001
 
 * Projects:
 
-- POST /api/projects
-- GET /api/projects
-- GET /api/projects/:id
+- POST /api/projects (ok)
+- GET /api/projects (ok)
+- GET /api/projects/:id (ok)
 - PUT /api/projects/:id
 - DELETE /api/projects/:id
 
@@ -134,7 +132,8 @@ http://localhost:3001
 - Testing screens are located in the 'images-tester-postman' folder.
 
 
-//***************************************
+<!-- ================================================================================================================================================================== -->
+
 ## 2. FRONTEND
 
 ### Configuration and structure
@@ -143,6 +142,7 @@ Frontend (React + Vite)
 
 ## Structure:
 
+```text
 * src/
         * componenets:
             - NavBar
@@ -151,12 +151,14 @@ Frontend (React + Vite)
         * context/AuthContext
         * hooks
         * pages:
-        - DashboardProject
-        - HomePage
-        - Register
-        - Login
-        - ProjectTasks
-        * styles/ index.css
+            - DashboardProject
+            - HomePage
+            - Register
+            - Login
+            - ProjectTasks
+            * styles/ index.css
+```"
+
 * App.jsx
 * main.jsx
 * create .env file and and add the necessary environmment variables
@@ -168,8 +170,9 @@ Frontend (React + Vite)
     - Javascript
     - Oxlint
 
-- The server runs at:
-http://localhost:5173
+- npm run dev
+    The server runs at:
+    http://localhost:5173
 
 ### 2. Backend Development Plan
 
@@ -181,4 +184,3 @@ http://localhost:5173
 - Create new projects and task
 - Edit,delete, update, task
 - Filter tasks by their status
-

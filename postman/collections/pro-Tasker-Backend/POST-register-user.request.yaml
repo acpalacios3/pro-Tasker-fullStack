@@ -5,11 +5,11 @@ body:
   type: json
   content: "{\r
 
-    \  \"username\": \"ana\",\r
+    \  \"username\": \"bob\",\r
 
-    \  \"email\": \"ana@hotmail.com\",\r
+    \  \"email\": \"bob@gmail.com\",\r
 
-    \  \"password\": \"ana123456\"\r
+    \  \"password\": \"bob123456\"\r
 
     }"
 order: 1000

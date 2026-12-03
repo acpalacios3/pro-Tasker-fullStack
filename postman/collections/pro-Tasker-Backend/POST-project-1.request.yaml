@@ -1,0 +1,18 @@
+$kind: http-request
+name: POST-project
+url: http://localhost:3001/api/projects
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"name\": \"My project 1\",\r
+
+    \"description\": \"Project 1 - Bob\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0dq8}}"
+order: 4000
