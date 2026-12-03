@@ -1,0 +1,184 @@
+## PROJECT - Full-Stack MERN Application
+
+### Overview
+
+Development of the "Pro-Tasker" product. The objective is to create a project management tool. The application must utilize the MERN stack, incorporating a secure, feature-rich backend API, a dynamic and responsive React frontend, and an efficient deployment workflow.
+
+### Planning:
+
+
+1. Backend
+2. Frontend
+3. Project documentation in the README file
+3. Frontend Configuration and Integration with Backend.
+4. Deploying Backend and Frontend with Render
+5. Final test
+
+
+## 1. BACKEND
+
+### Configuration and structure
+
+1. Backend (Node.js + Express) - Database (MongoDB Atlas + Mongoose)
+
+### Structure:
+* config /connection.js
+* controllers:
+    - userController.js
+    - projectController.js
+    - taskController.js
+* images-tester-postman
+* middleware/auth.js
+* models:
+    - User.js
+    - Project.js
+    - Task.js
+* routes:
+    - userRoutes.js 
+    - projectRoutes.js  
+    - taskRoutes.js
+* utils
+* files:
+  - .env
+  - .env.example
+* package.json  (Dependencies)
+* create server.js file
+- create .env file and and add the necessary environmment variables, for example:
+    # Replace with your MongoDB Atlas connection string
+    MONGO_URI = 
+    # Choose a long, random string for your JWT secret
+    JWT_SECRET = 
+    # Add our frontend origin url
+     CLIENT_ORIGIN = 
+
+- create .gitgnore file (add the directories or files that should be ignored so they are not uploaded to the GitHub repository)
+
+### Configuration
+* Installation:
+- npm init -y
+- Change type in package.json to "module"
+- create server.js file
+- Install dependencies:
+    - npm install express
+    - npm install dotenv
+    - npm install mongodb
+    - npm install mongoose
+    - npm install -D nodemon
+    - npm install bcrypt   (Implementing Hashing)
+    - npm install jsonwebtoken (Jason Web Token)
+
+- The server runs at:
+http://localhost:3001
+
+### Backend Development Plan
+
+### Data Models
+
+* User:
+- username
+- email
+- password
+
+* Project:
+- name
+- description
+- owner
+- collaborators
+- createdAt (date)
+
+
+* Task:
+- title
+- description
+- status ("To Do", "In Progress", "Done")
+- dueDate
+- project 
+- createBy
+- createdAt (date)
+
+### Authentication and Authorization
+
+2.1	User registration.
+2.2	Password hashing with bcrypt.
+2.3	Login.
+2.4	JWT generation.
+2.5	Authentication middleware.
+2.6 Protection of private routes.
+2.7 Ownership-based authorization.
+2.8 Implement ar Endpoint:
+
+    - POST /api/users/register
+    - POST /api/users/login
+
+### CRUD 
+
+* Projects:
+
+- POST /api/projects
+- GET /api/projects
+- GET /api/projects/:id
+- PUT /api/projects/:id
+- DELETE /api/projects/:id
+
+* Tasks:
+
+- POST /api/projects/:projectId/tasks
+- GET /api/tasks
+- GET /api/projects/:projectId/tasks
+- PUT /api/tasks/:id
+- DELETE /api/tasks/:id
+
+### Testing
+
+- API endpoints can be tested using Postman.
+- Testing screens are located in the 'images-tester-postman' folder.
+
+
+//***************************************
+## 2. FRONTEND
+
+### Configuration and structure
+
+Frontend (React + Vite)
+
+## Structure:
+
+* src/
+        * componenets:
+            - NavBar
+            - Project
+            - Task
+        * context/AuthContext
+        * hooks
+        * pages:
+        - DashboardProject
+        - HomePage
+        - Register
+        - Login
+        - ProjectTasks
+        * styles/ index.css
+* App.jsx
+* main.jsx
+* create .env file and and add the necessary environmment variables
+
+## Configuration
+* Installation:
+- npm create vite@latest
+    - react-app
+    - Javascript
+    - Oxlint
+
+- The server runs at:
+http://localhost:5173
+
+### 2. Backend Development Plan
+
+- Registration form
+- Login form
+- Field validation
+- Logout
+- Redirection of authenticatd users
+- Create new projects and task
+- Edit,delete, update, task
+- Filter tasks by their status
+

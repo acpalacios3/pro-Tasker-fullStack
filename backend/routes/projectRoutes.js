@@ -10,4 +10,5 @@ router.use(authMiddleware);
 // POST /api/projects - Create a new Project
 router.post("/", createProject);
 
+
 export default router;
