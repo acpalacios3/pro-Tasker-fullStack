@@ -1,32 +1,20 @@
 import './App.css'
 
-// Import React Router components
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-// Import pages
-import HomePage from "./pages/HomePage";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
-import DashboardProject from "./pages/DashboardProject";
-import ProjectTasks from "./pages/ProjectTasks";
-
 function App() {
-    return (
-        <BrowserRouter>
-            <Routes>
-                {/* Home page */}
-                <Route path="/" element={<HomePage />} />
+  
 
-                {/* Authentication pages */}
-                <Route path="/register" element={<Register />} />
-                <Route path="/login" element={<Login />} />
+  return (
+    <>
+      <section>
+        <div>
+           <p> Welcome to our Pro tasker Full Stack - FRONTEND!</p>
+        </div>
+       
+      </section>
 
-                {/* Project pages */}
-                <Route path="/dashboard" element={<DashboardProject />} />
-                <Route path="/projects/:projectId/tasks" element={<ProjectTasks />} />
-            </Routes>
-        </BrowserRouter>
-    );
+     
+    </>
+  )
 }
 
-export default App;
+export default App

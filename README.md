@@ -175,10 +175,12 @@ Frontend (React + Vite)
             - DashboardProject.jsx	Display and manage projects.
             - ProjectTasks.jsx	    Display and manage a project's tasks.
 
+        * services:
+            - authService.js (Use `authService.js` to make calls—or `fetch` requests—to the APIs.)
         * styles/ index.css
+        * .env (VITE_BASE_URL=http://localhost:3001)
+        * config.js  (export const BASE_URL = import.meta.env.VITE_BASE_URL)
 ```
-
-
 
 * App.jsx
 * main.jsx
@@ -209,14 +211,14 @@ Frontend (React + Vite)
 
 ### Backend Development Plan
 
-- implement navigation between pages and create basic code in pages (ok)
-- Configure and tester the routes for pages (ok)
-   URL	Resultado esperado
-    http://localhost:5173/	Welcome to Pro-Tasker!
-    http://localhost:5173/register	Register
-    http://localhost:5173/login	Login
-    http://localhost:5173/dashboard	My Projects
-    http://localhost:5173/projects/1234/tasks	Project Tasks
+* implement navigation between pages and create basic code in pages (ok)
+* Configure (App.jsx) and tester the routes for pages (ok)
+   
+   - http://localhost:5173/	Welcome to Pro-Tasker Project!
+   - http://localhost:5173/register	Register
+   - http://localhost:5173/login	Login
+   - http://localhost:5173/dashboard	My Projects
+   - http://localhost:5173/projects/1234/tasks	Project Tasks
 
 
 - create context to share the user's authentication status. (src/context/AuthContext) (ok)
@@ -226,7 +228,9 @@ Frontend (React + Vite)
 
 - In main.jsx (import { AuthProvider } from .....)  (ok)
    AuthProvider wraps App; therefore, the pages in our application can access the context.
-  
+
+- configure `VITE_BASE_URL` in the `.env` file. 
+- Create `authService.js` with the functions `registerUser()` and `loginUser()` to call API's(ok)
 
 - Registration form
 - Login form
