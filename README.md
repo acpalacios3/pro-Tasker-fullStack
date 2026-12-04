@@ -210,8 +210,23 @@ Frontend (React + Vite)
 ### Backend Development Plan
 
 - implement navigation between pages and create basic code in pages (ok)
-- Configure the routes for pages (ok)
+- Configure and tester the routes for pages (ok)
+   URL	Resultado esperado
+    http://localhost:5173/	Welcome to Pro-Tasker!
+    http://localhost:5173/register	Register
+    http://localhost:5173/login	Login
+    http://localhost:5173/dashboard	My Projects
+    http://localhost:5173/projects/1234/tasks	Project Tasks
 
+
+- create context to share the user's authentication status. (src/context/AuthContext) (ok)
+  Create context in React to share information between different components of an application without having to pass that information manually via props.
+  // Import React tools
+  import { createContext, useState } from "react";
+
+- In main.jsx (import { AuthProvider } from .....)  (ok)
+   AuthProvider wraps App; therefore, the pages in our application can access the context.
+  
 
 - Registration form
 - Login form

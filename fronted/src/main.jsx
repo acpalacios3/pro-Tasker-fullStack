@@ -1,11 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/index.css'
+import { AuthProvider } from './context/AuthContext.jsx'
 
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    {/* AuthProvider wraps App; therefore, the pages in our application can access the context. */}
+    <AuthProvider>
     <App />
+    </AuthProvider>
   </StrictMode>,
 )
