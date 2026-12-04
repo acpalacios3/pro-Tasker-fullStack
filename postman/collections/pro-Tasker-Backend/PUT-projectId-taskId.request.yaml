@@ -1,4 +1,21 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:3001/api/projects/6b10f2293f0ad29b05deda1b/tasks/6b11e86933039cb428a8d80f
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Create CRUD projects - test update\",\r
+
+    \    \"description\": \"implement request HTTP POST, GET,PUT, DELETE for projects - test update\",\r
+
+    \    \"status\": \"In Progress\",\r
+
+    \    \"dueDate\": \"2026-12-08\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_13w0}}"
 order: 11000

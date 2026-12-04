@@ -189,3 +189,52 @@ export const updateTask = async (req, res) => {
     }
 };
 
+// DELETE /api/projects/:projectId/tasks/:taskId
+// Delete a task
+export const deleteTask = async (req, res) => {
+    try {
+        // Find the project by ID
+        const project = await Project.findById(req.params.projectId);
+
+        // Check if the project exists
+        if (!project) {
+            return res.status(404).json({
+                message: "Project not found."
+            });
+        }
+
+        // Check if the logged-in user owns the project
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to delete this Task."
+            });
+        }
+
+        // Find the task inside this project
+        const task = await Task.findOne({
+            _id: req.params.taskId,
+            project: project._id
+        });
+
+        // Check if the task exists
+        if (!task) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        // Delete the task
+        await Task.findByIdAndDelete(req.params.taskId);
+
+        // Return success message
+        res.status(200).json({
+            message: "Task deleted successfully!"
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: err.message
+        });
+    }
+};

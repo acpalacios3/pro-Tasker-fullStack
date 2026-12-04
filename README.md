@@ -139,12 +139,13 @@ http://localhost:3001
 * GET /api/projects/:projectId/tasks/:taskId (ok)
     - Get a specific task from a project  
 
-* PUT /api/tasks/:id (OK)
+* PUT /api/tasks/:id (ok)
     - Update a task
     
-- DELETE /api/tasks/:id
+* DELETE /api/tasks/:id (ok)
+    - Delete a task
 
-### Testing
+### Testing (ok)
 
 - API endpoints can be tested using Postman.
 - Testing screens are located in the 'images-tester-postman' folder.

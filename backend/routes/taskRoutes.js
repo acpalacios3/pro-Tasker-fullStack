@@ -1,6 +1,6 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
-import { createTask, getProjectTasks, getTask, updateTask } from "../controllers/taskController.js";
+import { createTask, getProjectTasks, getTask, updateTask, deleteTask } from "../controllers/taskController.js";
 
 const router = express.Router();
 
@@ -18,5 +18,8 @@ router.get("/projects/:projectId/tasks/:taskId", getTask);
 
 // Update a task
 router.put("/projects/:projectId/tasks/:taskId", updateTask);
+
+// Delete a task
+router.delete("/projects/:projectId/tasks/:taskId", deleteTask);
 
 export default router;
