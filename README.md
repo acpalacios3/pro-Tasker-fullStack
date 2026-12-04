@@ -158,7 +158,7 @@ http://localhost:3001
 
 Frontend (React + Vite)
 
-## Structure:
+## Structure: (ok)
 
 ```
 * src/
@@ -169,30 +169,49 @@ Frontend (React + Vite)
         * context/AuthContext
         * hooks
         * pages:
-            - DashboardProject
-            - HomePage
-            - Register
-            - Login
-            - ProjectTasks
-            * styles/ index.css
+            - HomePage.jsx	       Pro-Tasker welcome page.
+            - Register.jsx	       Registration form.
+            - Login.jsx	            Login form.
+            - DashboardProject.jsx	Display and manage projects.
+            - ProjectTasks.jsx	    Display and manage a project's tasks.
+
+        * styles/ index.css
 ```
+
+
 
 * App.jsx
 * main.jsx
 * create .env file and and add the necessary environmment variables
 
-## Configuration
+## Configuration ()
 * Installation:
-- npm create vite@latest
+* npm create vite@latest (ok)
     - react-app
     - Javascript
     - Oxlint
+* files created by Vite :
+    - App.jsx Organize the routes
+    - main.jsx start React
+    - index.css
+    - App.css
 
-- npm run dev
+- npm install   (install the dependencies required to run React)  (ok)
+
+- npm run dev (Start the development server) (ok)
 - The server runs at:
     http://localhost:5173
 
-### 2. Backend Development Plan
+- npm install react-router-dom (ok) 
+(It allows for navigating between different pages of an application via routes, without reloading the entire page.)
+
+- Dependencies can be found in the `package.json` file.
+
+### Backend Development Plan
+
+- implement navigation between pages and create basic code in pages (ok)
+- Configure the routes for pages (ok)
+
 
 - Registration form
 - Login form
