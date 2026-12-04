@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { loginUser } from "../services/authService";
 import { useNavigate } from "react-router";
+import { AuthContext } from "../context/AuthContext";
+
 
 export default function Login({ setUser }) {
+
+    // use useContext to access data and functions from the context
+    const { login } = useContext(AuthContext);
 
     const [form, setForm] = useState({
         password: '',
@@ -15,7 +20,7 @@ export default function Login({ setUser }) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
-    // handle user registration and call registerUser service
+    // handle user login and call loginuser login User service
     async function handleSubmit(e) {
         e.preventDefault();
 
@@ -23,6 +28,8 @@ export default function Login({ setUser }) {
             // send off our form data to our login route (in our backend)
             const data = await loginUser(form);
             console.log(data);
+
+            login(data.user, data.token);
 
             // navigate the user to the HomePage
             navigate("/")

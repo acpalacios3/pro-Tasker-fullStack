@@ -185,7 +185,7 @@ Frontend (React + Vite)
 
 * App.jsx
 * main.jsx
-* create .env file and and add the necessary environmment variables
+
 
 ## Configuration ()
 * Installation:
@@ -223,12 +223,12 @@ Frontend (React + Vite)
    - http://localhost:5173/projects/1234/tasks	Project Tasks
 
 
-* Create context for user and token data in React to share information between different        components of an application without having to pass that information manually via props. 
+* Create context for user and token data in React to share information between different components of an application without having to pass that information manually via props. 
     - create context (src/context/AuthContext) (ok)
         - Import React tools : import { createContext, useState } from "react";
         - managing token storage in the browser using localStorage
 
-    - In main.jsx (import { AuthProvider } from .....)  (ok)
+    - In main.jsx or App.jsx use (import { AuthProvider } from .....)  (ok)
       AuthProvider wraps App; therefore, the pages in our application can access the context.
 
 * configure `VITE_BASE_URL` in the `.env` file. (ok) 
@@ -250,11 +250,25 @@ Frontend (React + Vite)
 
    - create HTML code for form (ok)
    - Field validation
+   - Use useContext to access data and functions from the context
+        - import {useContext } from "react"
+        - import { AuthContext } from "../context/AuthContext";
+        - const { login } = useContext(AuthContext);
+
    - send off our form data to our login route (in our backend) using service "../services/authService" function loginUser.
    - Verify functionality for login with Page  http://localhost:5173/login (ok)
 
+* logout:
+    - handle user logout which is found in the AuthContext context
 
-- Logout
+* NavBar
+    - Use useContext to access data and functions from the context.
+    - Implement calls to Login, Logout, and Register based on the authentication status.   
+    - call the NavBar component from App.jsx
+
+
+
+
 - Redirection of authenticatd users
 - Create new projects and task
 - Edit,delete, update, task

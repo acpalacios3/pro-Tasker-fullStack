@@ -9,10 +9,14 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import DashboardProject from "./pages/DashboardProject";
 import ProjectTasks from "./pages/ProjectTasks";
+import NavBar from './components/NavBar';
+import { AuthProvider } from './context/AuthContext';
 
 function App() {
     return (
+       
         <BrowserRouter>
+        <NavBar/>
             <Routes>
                 {/* Home page */}
                 <Route path="/" element={<HomePage />} />
@@ -26,6 +30,7 @@ function App() {
                 <Route path="/projects/:projectId/tasks" element={<ProjectTasks />} />
             </Routes>
         </BrowserRouter>
+     
     );
 }
 
