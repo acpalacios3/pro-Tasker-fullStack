@@ -209,32 +209,44 @@ Frontend (React + Vite)
 
 - Dependencies can be found in the `package.json` file.
 
-### Backend Development Plan
+### Frontend Development Plan
 
 * implement navigation between pages and create basic code in pages (ok)
 * Configure (App.jsx) and tester the routes for pages (ok)
    
-   - http://localhost:5173/	Welcome to Pro-Tasker Project!
-   - http://localhost:5173/register	Register
-   - http://localhost:5173/login	Login
-   - http://localhost:5173/dashboard	My Projects
+   - http://localhost:5173/	                    Welcome to Pro-Tasker Project!
+   - http://localhost:5173/register 	        Register
+   - http://localhost:5173/login	            Login
+   - http://localhost:5173/dashboard	        My Projects
    - http://localhost:5173/projects/1234/tasks	Project Tasks
 
 
-- create context to share the user's authentication status. (src/context/AuthContext) (ok)
-  Create context in React to share information between different components of an application without having to pass that information manually via props.
-  // Import React tools
-  import { createContext, useState } from "react";
+* Create context for user and token data in React to share information between different        components of an application without having to pass that information manually via props. 
+    - create context (src/context/AuthContext) (ok)
+        - Import React tools : import { createContext, useState } from "react";
+        - managing token storage in the browser using localStorage
 
-- In main.jsx (import { AuthProvider } from .....)  (ok)
-   AuthProvider wraps App; therefore, the pages in our application can access the context.
+    - In main.jsx (import { AuthProvider } from .....)  (ok)
+      AuthProvider wraps App; therefore, the pages in our application can access the context.
 
-- configure `VITE_BASE_URL` in the `.env` file. 
-- Create `authService.js` with the functions `registerUser()` and `loginUser()` to call API's(ok)
+* configure `VITE_BASE_URL` in the `.env` file. (ok) 
 
-- Registration form
-- Login form
-- Field validation
+* Create service/authService.js with functions:
+    - registerUser() , register a new user (ok)
+    - loginUser() , login an existing user (ok)
+ 
+* Registration:
+
+   - create HTML code for form (ok)
+   - Field validation
+   - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser.
+   - Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install npm install cors)
+   - Verify functionality for register with Page http://localhost:5173/register
+
+
+
+* Login form  http://localhost:5173/login
+
 - Logout
 - Redirection of authenticatd users
 - Create new projects and task

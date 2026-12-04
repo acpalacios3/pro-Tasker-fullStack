@@ -30,13 +30,12 @@ export function AuthProvider({ children }) {
         setUser(null);
         setToken(null);
 
-     // remove token from localStorage
-        localStorage.removeItem("token");   
+        // remove token from localStorage
+        localStorage.removeItem("token");
     };
 
-    
 
-  // share authentication data with the application
+    // share authentication data with the application
     return (
         <AuthContext.Provider value={{ user, token, isAuthenticated, login, logout }}>
             {children}

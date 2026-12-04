@@ -5,9 +5,15 @@ import './config/connection.js'
 import userRoutes from "./routes/userRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js"
 import taskRoutes from "./routes/taskRoutes.js"
-
+import cors from "cors";
 
 const app = express();
+
+// allow requests from the frontend
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
 const PORT = process.env.PORT || 3001;
 
 app.use(express.json());

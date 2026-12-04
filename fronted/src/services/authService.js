@@ -2,7 +2,7 @@
 import { BASE_URL } from "../config";
 
 
-// Register a new user
+// Register a new user sends the forms data to the backend
 export const registerUser = async (userData) => {
     const response = await fetch(`${BASE_URL}/api/users/register`, {
         method: "POST",
