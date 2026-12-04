@@ -14,8 +14,9 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
 4. Deploying Backend and Frontend with Render
 5. Final test
 
-
+******************************************************************
 ## 1. BACKEND
+******************************************************************
 
 ### Configuration and structure
 
@@ -150,9 +151,9 @@ http://localhost:3001
 - API endpoints can be tested using Postman.
 - Testing screens are located in the 'images-tester-postman' folder.
 
-
-
+*****************************************************************************
 ## 2. FRONTEND
+*****************************************************************************
 
 ### Configuration and structure
 
@@ -206,6 +207,7 @@ Frontend (React + Vite)
 
 - npm install react-router-dom (ok) 
 (It allows for navigating between different pages of an application via routes, without reloading the entire page.)
+- install npm install cors (control which origins are permitted)
 
 - Dependencies can be found in the `package.json` file.
 
@@ -234,18 +236,23 @@ Frontend (React + Vite)
 * Create service/authService.js with functions:
     - registerUser() , register a new user (ok)
     - loginUser() , login an existing user (ok)
+
+* Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install: npm install cors, import cors from "cors";) (ok)
  
 * Registration:
 
    - create HTML code for form (ok)
    - Field validation
-   - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser.
-   - Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install npm install cors)
-   - Verify functionality for register with Page http://localhost:5173/register
+   - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser. (ok)
+   - Verify functionality for register with Page http://localhost:5173/register  (ok)
 
+* Login:
 
+   - create HTML code for form (ok)
+   - Field validation
+   - send off our form data to our login route (in our backend) using service "../services/authService" function loginUser.
+   - Verify functionality for login with Page  http://localhost:5173/login (ok)
 
-* Login form  http://localhost:5173/login
 
 - Logout
 - Redirection of authenticatd users
