@@ -137,9 +137,11 @@ http://localhost:3001
   - Get all the tasks of a project
 
 * GET /api/projects/:projectId/tasks/:taskId (ok)
-- Get a specific task from a project  
+    - Get a specific task from a project  
 
-- PUT /api/tasks/:id
+* PUT /api/tasks/:id (OK)
+    - Update a task
+    
 - DELETE /api/tasks/:id
 
 ### Testing

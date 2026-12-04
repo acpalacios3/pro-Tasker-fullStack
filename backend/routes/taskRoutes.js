@@ -1,6 +1,6 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
-import { createTask, getProjectTasks, getTask } from "../controllers/taskController.js";
+import { createTask, getProjectTasks, getTask, updateTask } from "../controllers/taskController.js";
 
 const router = express.Router();
 
@@ -15,5 +15,8 @@ router.get("/projects/:projectId/tasks", getProjectTasks);
 
 // Get a specific task
 router.get("/projects/:projectId/tasks/:taskId", getTask);
+
+// Update a task
+router.put("/projects/:projectId/tasks/:taskId", updateTask);
 
 export default router;

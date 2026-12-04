@@ -130,3 +130,62 @@ export const getTask = async (req, res) => {
     }
 };
 
+// PUT /api/projects/:projectId/tasks/:taskId
+// Update a task
+export const updateTask = async (req, res) => {
+    try {
+        // Find the project by ID
+        const project = await Project.findById(req.params.projectId);
+
+        // Check if the project exists
+        if (!project) {
+            return res.status(404).json({
+                message: "Project not found."
+            });
+        }
+
+        // Check if the logged-in user owns the project
+        if (project.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to update this Task."
+            });
+        }
+
+        // Find the task inside this project
+        const task = await Task.findOne({
+            _id: req.params.taskId,
+            project: project._id
+        });
+
+        // Check if the task exists
+        if (!task) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        // Update the task
+        // new: true returns the task after updating it.
+        // runValidators: true runs the validations defined in the Task model.
+        const updatedTask = await Task.findByIdAndUpdate(
+            req.params.taskId,
+            {
+                title: req.body.title,
+                description: req.body.description,
+                status: req.body.status,
+                dueDate: req.body.dueDate
+            },
+            { new: true, runValidators: true }
+        );
+
+        // Return the updated task
+        res.status(200).json(updatedTask);
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: err.message
+        });
+    }
+};
+

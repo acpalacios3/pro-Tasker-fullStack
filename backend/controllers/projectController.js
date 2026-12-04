@@ -79,7 +79,7 @@ export const updateProject = async (req, res) => {
         // findByIdAndUpdate(): finds the product and updates it.
         // returnDocument: 'after' : returns the document after updating it.
         // { returnDocument: 'after' } is similar to { new: true }. It returns the updated document.
-        const project = await Project.findByIdAndUpdate(req.params.id, req.body, { returnDocument: "after" });
+        const project = await Project.findByIdAndUpdate(req.params.id, req.body, { returnDocument: "after", runValidators: true });
 
         //check if project exists
         if (!project) {
