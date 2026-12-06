@@ -266,16 +266,20 @@ Frontend (React + Vite)
     - Implement calls to Login, Logout, and Register based on the authentication status.   
     - call the NavBar component from App.jsx
 
-* Project:
+* PROJECTS (Implement frontend functionality for project creation, retrieval, updating, deletion, and filtering.)
+
     ProjectForm.jsx	        Inputs for creating and editing projects.
     Project.jsx	            Display an individual project.
     ProjectList.jsx     	Display all projects.
     DashboardProject.jsx	Organize and display the form and the list.
-    projectService.js	    Communicate with the backend. (fetch API (GET)  services/projectService)
+    projectService.js	    Communicate with the backend.   services/projectService
 
+* Create project:
 
+    - ProjectForm.jsx	        Inputs for creating and editing projects.
+    - projectService.js	    Communicate with the backend. (fetch API POST in services/projectService function createProject)
+    - DashboardProject.jsx    Projects are created: data is received from the form, sent to the backend, and success or error messages are displayed to the user.
+    - App.jsx (<Route path="/dashboard" element={<DashboardProject />} />) The /dashboard route is defined, and it displays the DashboardProject component when the user accesses the URL.
+  
+* Implement Task
 
-
-Create new projects and task
-- Edit,delete, update, task
-- Filter tasks by their status

@@ -18,9 +18,9 @@ export default function ProjectForm({ onSubmit }) {
 
     // Handle form submission
     const handleSubmit = (event) => {
-        event.preventDefault();
+        event.preventDefault(); //prevents the browser from reloading the page
 
-        onSubmit(formData);
+        onSubmit(formData); //sends the form data to the parent component; in this case, the parent component of ProjectForm.jsx is DashboardProject.jsx
 
         // Clear the form
         setFormData({

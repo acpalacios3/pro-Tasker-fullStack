@@ -27,7 +27,7 @@ export const getProjectsall = async (req, res) => {
         // Find projects owned by the authenticated user
         const projects = await Project.find({
             owner: req.user._id
-        });
+        }).populate("owner collaborators");  //use populate() to retrieve the names of the owner and collaborators instead of receiving only the user IDs; Mongoose also fetches their data from the User model
 
         return res.status(200).json(projects);
 
@@ -87,9 +87,17 @@ export const updateProject = async (req, res) => {
         }
 
         // check if the logged-in user owns the project   
-        if (project.owner != req.user._id) {
+        if (project.owner.toString != req.user._id.toString) {
             return res.status(403).json({ message: 'User is not authorized to update this Project' });
         }
+
+
+        // update the project after authorization
+        const updatedProject = await Project.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { returnDocument: "after", runValidators: true }
+        );
 
         console.log('successfully updated a Project');
 
