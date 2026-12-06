@@ -274,12 +274,22 @@ Frontend (React + Vite)
     DashboardProject.jsx	Organize and display the form and the list.
     projectService.js	    Communicate with the backend.   services/projectService
 
-* Create project:
+* Create Project: (ok)
 
     - ProjectForm.jsx	        Inputs for creating and editing projects.
     - projectService.js	    Communicate with the backend. (fetch API POST in services/projectService function createProject)
     - DashboardProject.jsx    Projects are created: data is received from the form, sent to the backend, and success or error messages are displayed to the user.
     - App.jsx (<Route path="/dashboard" element={<DashboardProject />} />) The /dashboard route is defined, and it displays the DashboardProject component when the user accesses the URL.
+
+* Retrieve Projects (ok)
+
+    - getProjects() function in the service src/services/projectService.js. fetches the projects from the backend.(fetch /api/projects, method: "GET")
+    - DashboardProject.jsx the service is connected to the backend and receives the projects and stores them in the projects state.
+    - ProjectList.jsx iterates through the list and its Edit and Delete buttons.
+    - Project.jsx displays the data for each project.
+
+ * Update Project
+ * Delete Project
   
 * Implement Task
 

@@ -1,8 +1,17 @@
+/* ======================== */
+/* User */
+/* ======================= */
+
 #logout {
     cursor: pointer;
     color: blue;
     text-decoration: underline;
 }
+
+
+/* =========================== */
+ /* Project Form */
+/* =========================== */
 
 .project-form-container {
     max-width: 500px;
