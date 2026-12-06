@@ -246,9 +246,9 @@ Frontend (React + Vite)
    - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser. (ok)
    - Verify functionality for register with Page http://localhost:5173/register  (ok)
 
-* Login:
+* Login: (ok)
 
-   - create HTML code for form (ok)
+   - create HTML code for form 
    - Field validation
    - Use useContext to access data and functions from the context
         - import {useContext } from "react"
@@ -258,18 +258,24 @@ Frontend (React + Vite)
    - send off our form data to our login route (in our backend) using service "../services/authService" function loginUser.
    - Verify functionality for login with Page  http://localhost:5173/login (ok)
 
-* logout:
+* logout: (ok)
     - handle user logout which is found in the AuthContext context
 
-* NavBar
+* NavBar (ok)
     - Use useContext to access data and functions from the context.
     - Implement calls to Login, Logout, and Register based on the authentication status.   
     - call the NavBar component from App.jsx
 
+* Project:
+    ProjectForm.jsx	        Inputs for creating and editing projects.
+    Project.jsx	            Display an individual project.
+    ProjectList.jsx     	Display all projects.
+    DashboardProject.jsx	Organize and display the form and the list.
+    projectService.js	    Communicate with the backend. (fetch API (GET)  services/projectService)
 
 
 
-- Redirection of authenticatd users
-- Create new projects and task
+
+Create new projects and task
 - Edit,delete, update, task
 - Filter tasks by their status

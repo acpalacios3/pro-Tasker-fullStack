@@ -3,3 +3,41 @@
     color: blue;
     text-decoration: underline;
 }
+
+.project-form-container {
+    max-width: 500px;
+    margin: 20px 0;
+}
+
+.project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.project-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.project-form input,
+.project-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.project-form textarea {
+    min-height: 80px;
+   }
+
+.project-form button {
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
