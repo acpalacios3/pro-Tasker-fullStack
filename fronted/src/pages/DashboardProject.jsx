@@ -1,6 +1,6 @@
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { createProject, getProjects, updateProject } from "../services/projectService";
+import { createProject, getProjects, updateProject, deleteProject } from "../services/projectService";
 import ProjectForm from "../components/Project/ProjectForm";
 import ProjectList from "../components/Project/ProjectList";
 
@@ -20,7 +20,7 @@ export default function DashboardProject() {
     // (PUT) store the project selected for editing
     const [selectedProject, setSelectedProject] = useState(null);
     
-        // (POST, PUT) handle project creation and update 
+    // (POST, PUT) handle project creation and update 
     const handleProjectSubmit = async (formData, projectToEdit) => {
         try {
             setError("");
@@ -83,6 +83,40 @@ export default function DashboardProject() {
 
     }, [token]);
 
+
+
+
+// Handle project deletion
+const handleDeleteProject = async (id) => {
+
+    // ask for confirmation before deleting
+    const confirmDelete = window.confirm(
+        "Are you sure you want to delete this project?"
+    );
+
+    // stop if the user cancels
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+        setError("");
+        setSuccess("");
+
+        // Delete the project from the backend
+        await deleteProject(id, token);
+
+        // Refresh the project list
+        const data = await getProjects(token);
+        setProjects(data);
+
+        setSuccess("Project deleted successfully!");
+
+    } catch (err) {
+        setError(err.message);
+    }
+};
+
     return (
         <div>
             <h1>My Projects</h1>
@@ -105,7 +139,8 @@ export default function DashboardProject() {
                 projects={projects}
                 // onEdit={handleAddProject}
                 onEdit={handleEditProject}
-                onDelete={(id) => console.log("Delete project:", id)}
+                // onDelete={(id) => console.log("Delete project:", id)}
+                onDelete={handleDeleteProject}
             />
 
         </div>

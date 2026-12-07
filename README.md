@@ -268,11 +268,11 @@ Frontend (React + Vite)
 
 * PROJECTS (Implement frontend functionality for project creation, retrieval, updating, deletion, and filtering.)
 
-    ProjectForm.jsx	        Inputs for creating and editing projects.
-    Project.jsx	            Display an individual project.
-    ProjectList.jsx     	Display all projects.
-    DashboardProject.jsx	Organize and display the form and the list.
-    projectService.js	    Communicate with the backend.   services/projectService
+    - ProjectForm.jsx	        Inputs for creating and editing projects.
+    - Project.jsx	            Display an individual project.
+    - ProjectList.jsx     	Display all projects.
+    - DashboardProject.jsx	Organize and display the form and the list.
+    - projectService.js	    Communicate with the backend.   services/projectService
 
 * Create Project: (ok)
 
@@ -299,19 +299,41 @@ Frontend (React + Vite)
 
 * Update Project: (ok)
     
-- updateProject(): sends a PUT request to the backend to update an existing project (/api/projects/:id endpoint).
+    - updateProject(): sends a PUT request to the backend to update an existing project (/api/projects/:id endpoint).
 
-- ProjectForm.jsx:
-    - handleChange: updates the form fields as the user types.
-    - handleSubmit: sends the form data and selected project to the parent component, DashboardProject.jsx.
+    - ProjectForm.jsx:
+        - handleChange: updates the form fields as the user types.
+        - handleSubmit: sends the form data and selected project to the parent component, DashboardProject.jsx.
 
-- DashboardProject.jsx:
-    - useState: stores the project selected for editing.
-    - updateProject(): calls the service to update the project in the backend.
-    - getProjects(): fetches the updated project list from the backend.
+    - DashboardProject.jsx:
+        - useState: stores the project selected for editing.
+        - updateProject(): calls the service to update the project in the backend.
+        - getProjects(): fetches the updated project list from the backend.
         
 
- * Delete Project
-  
-* Implement Task
+ * Delete Project (ok)
 
+ - projectService.js:
+   - deleteProject(): sends a DELETE request to the backend to remove an existing project (/api/projects/:id endpoint).
+
+- Project.jsx:
+  - onDelete: sends the selected project's ID to the parent component through the Delete button.
+
+- ProjectList.jsx:
+    - Passes the onDelete function to each Project component.
+
+- DashboardProject.jsx:
+    - handleDeleteProject(): asks for user confirmation before deleting the project.
+    - deleteProject(): calls the service to delete the project from the backend.
+    - getProjects(): fetches the updated project list from the backend.
+    - Displays a success or error message after the operation.
+  
+* Implement Task from frontend:
+    - Create Project: 
+    - Retrieve Projects 
+    - Update Project: 
+    - Delete Project 
+
+* Verify identity and session validity.
+* Control access to protected pages or routes.
+* Styles Project

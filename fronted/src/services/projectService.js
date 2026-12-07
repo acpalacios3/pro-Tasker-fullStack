@@ -70,3 +70,23 @@ export const updateProject = async (id, projectData, token) => {
 
     return data;
 };
+
+
+// Delete an existing project
+export const deleteProject = async (id, token) => {
+
+    const response = await fetch(`${BASE_URL}/api/projects/${id}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error deleting project");
+    }
+
+    return data;
+};
