@@ -1,7 +1,7 @@
 import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { createTask, getTasks } from "../services/taskService";
+import { createTask, getTasks, updateTask } from "../services/taskService";
 import TaskForm from "../components/Task/TaskForm";
 import TaskList from "../components/Task/TaskList";
 
@@ -19,6 +19,9 @@ export default function ProjectTasks() {
 
     // store tasks received from the backend
     const [tasks, setTasks] = useState([]);
+
+    // store the task selected for editing
+    const [selectedTask, setSelectedTask] = useState(null);
 
     // get all tasks belonging to the selected project
     useEffect(() => {
@@ -40,24 +43,51 @@ export default function ProjectTasks() {
     }, [projectId, token]); // re-run the query if the project or token changes
 
 
-    // create a new task in the backend
-    const handleAddTask = async (formData) => {
+    // Handle task creation and update
+    const handleTaskSubmit = async (formData, taskToEdit) => {
         try {
             setError("");
             setSuccess("");
 
-            // send task data to the backend
-            await createTask(projectId, formData, token);
+            // Check if we are updating or creating a task
+            if (taskToEdit) {
+                await updateTask(
+                    projectId,
+                    taskToEdit._id,
+                    formData,
+                    token
+                );
 
-            // refresh the task list
+                setSuccess("Task updated successfully!");
+
+            } else {
+                await createTask(projectId, formData, token);
+
+                setSuccess("Task created successfully!");
+            }
+
+            // Refresh the task list
             const data = await getTasks(projectId, token);
             setTasks(data);
 
-            setSuccess("Task created successfully!");
+            // Clear the selected task
+            setSelectedTask(null);
+
+            return true;
 
         } catch (err) {
             setError(err.message);
+            return false;
         }
+    };
+
+    // select a task for editing
+    const handleEditTask = (task) => {
+        // the function receives the object of the selected task and stores it in selectedTask
+        setSelectedTask(task);
+
+        setSuccess("");
+        setError("");
     };
 
     return (
@@ -68,9 +98,15 @@ export default function ProjectTasks() {
             {error && <p>{error}</p>}
 
             {/* Task creation form */}
-            <TaskForm onSubmit={handleAddTask} />
+            {/* <TaskForm onSubmit={handleAddTask} /> */}
+            <TaskForm
+                onSubmit={handleTaskSubmit}
+                taskToEdit={selectedTask}
+            />
             {/* Display task list */}
-            <TaskList tasks={tasks} />
+            <TaskList tasks={tasks}
+                onEdit={handleEditTask}
+            />
 
         </div>
     );

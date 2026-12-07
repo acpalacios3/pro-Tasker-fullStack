@@ -47,4 +47,28 @@ export const getTasks = async (projectId, token) => {
     return data;
 };
 
+// Update an existing task
+export const updateTask = async (projectId, taskId, taskData, token) => {
+
+    const response = await fetch(
+        `${BASE_URL}/api/projects/${projectId}/tasks/${taskId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(taskData)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error updating task");
+    }
+
+    return data;
+};
+
 

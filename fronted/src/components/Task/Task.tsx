@@ -1,4 +1,4 @@
-export default function Task({ task }) {
+export default function Task({ task, onEdit}) {
 
     return (
         <div className="task-card">
@@ -19,6 +19,12 @@ export default function Task({ task }) {
                         {new Date(task.dueDate).toLocaleDateString()}
                     </p>
                 )}
+
+                {/* Edit task */}
+                <button onClick={() => onEdit(task)}>
+                    Edit
+                </button>
+                
             </div>
 
         </div>

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-export default function TaskForm({ onSubmit }) {
+// taskToEdit will receive the selected task from ProjectTasks.jsx
+export default function TaskForm({ onSubmit, taskToEdit }) {
 
     // Store form data
     const [formData, setFormData] = useState({
@@ -9,6 +10,33 @@ export default function TaskForm({ onSubmit }) {
         status: "To Do",
         dueDate: ""
     });
+
+    // load task data when a task is selected for editing
+    useEffect(() => {
+
+        if (taskToEdit) {
+            setFormData({
+                title: taskToEdit.title || "",
+                description: taskToEdit.description || "",
+                status: taskToEdit.status || "To Do",
+
+                // split("T") splits the text each time it encounters the letter "T", the result is an array and select the first element of the array[0].
+                dueDate: taskToEdit.dueDate
+                    ? new Date(taskToEdit.dueDate).toISOString().split("T")[0]  // 
+                    : ""
+            });
+
+        } else {
+            setFormData({
+                title: "",
+                description: "",
+                status: "To Do",
+                dueDate: ""
+            });
+        }
+
+    }, [taskToEdit]);
+
 
     // Update form data when user types
     const handleChange = (event) => {
@@ -19,24 +47,27 @@ export default function TaskForm({ onSubmit }) {
     };
 
     // Handle form submission
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        // Send task data to the parent component
-        onSubmit(formData);
+        // send form data and selected task to the parent
+        const success = await onSubmit(formData, taskToEdit);
 
-        // Clear the form
-        setFormData({
-            title: "",
-            description: "",
-            status: "To Do",
-            dueDate: ""
-        });
+        // Clear the form only if the operation was successful
+        if (success) {
+            setFormData({
+                title: "",
+                description: "",
+                status: "To Do",
+                dueDate: ""
+            });
+        }
     };
 
     return (
     <div className="task-container">
-        <h2>Create Task</h2>
+
+        <h2>{taskToEdit ? "Edit Task" : "Create Task"}</h2>
 
         <form className="task-group" onSubmit={handleSubmit}>
 
@@ -85,7 +116,9 @@ export default function TaskForm({ onSubmit }) {
                 />
             </div>
 
-            <button type="submit">Create Task</button>
+            <button type="submit">
+                {taskToEdit ? "Update Task" : "Create Task"}
+            </button>
 
         </form>
     </div>
