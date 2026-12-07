@@ -29,6 +29,8 @@ export const getProjectsall = async (req, res) => {
             owner: req.user._id
         }).populate("owner collaborators");  //use populate() to retrieve the names of the owner and collaborators instead of receiving only the user IDs; Mongoose also fetches their data from the User model
 
+    //   console.log("GET PROJECTS - IDs:", projects.map(project => project._id.toString()));
+    
         return res.status(200).json(projects);
 
     } catch (err) {

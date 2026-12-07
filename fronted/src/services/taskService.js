@@ -1,0 +1,28 @@
+import { BASE_URL } from "../config";
+
+
+// Create a new task inside a project
+export const createTask = async (projectId, taskData, token) => {
+
+    const response = await fetch(
+        `${BASE_URL}/api/projects/${projectId}/tasks`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(taskData)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error creating task");
+    }
+
+    return data;
+};
+
+

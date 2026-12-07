@@ -328,8 +328,23 @@ Frontend (React + Vite)
     - getProjects(): fetches the updated project list from the backend.
     - Displays a success or error message after the operation.
   
-* Implement Task from frontend:
-    - Create Project: 
+* Implement Task from frontend: 
+
+* Create Project: http://localhost:5173/:projectId/tasks (ok)  
+* taskService.js (src/services/taskService.js):
+    - createTask(): sends a POST request to the backend to create a task inside a specific project (/api/projects/:projectId/tasks endpoint).
+
+* TaskForm.jsx:
+    - useState: stores the task form data (title, description, status, and dueDate).
+    - handleChange: updates the form fields as the user types.
+    - handleSubmit: sends the form data to the parent component, ProjectTasks.jsx.
+* ProjectTasks.jsx:
+    - useParams(): retrieves the project ID from the URL.
+    - useContext(): retrieves the authentication token from AuthContext.
+    - handleAddTask(): receives the form data and calls createTask() to send the new task to the backend.
+    - Displays success or error messages after the operation.
+
+
     - Retrieve Projects 
     - Update Project: 
     - Delete Project 

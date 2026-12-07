@@ -50,3 +50,48 @@
     cursor: pointer;
 }
 
+/* ======================= */
+/* styles Task */
+/* ====================== */
+/* Task container */
+.task-container {
+    width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Form layout */
+.task-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Form fields */
+.task-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Inputs */
+.task-field input,
+.task-field textarea,
+.task-field select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Textarea */
+.task-field textarea {
+    height: 70px;
+}
+
+/* Submit button */
+.task-group button {
+    padding: 8px;
+    cursor: pointer;
+}
