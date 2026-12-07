@@ -263,7 +263,7 @@ Frontend (React + Vite)
 
 * NavBar (ok)
     - Use useContext to access data and functions from the context.
-    - Implement calls to Login, Logout, and Register based on the authentication status.   
+    - Implement calls to Login, Logout, Dashboard ,and Register based on the authentication status.   
     - call the NavBar component from App.jsx
 
 * PROJECTS (Implement frontend functionality for project creation, retrieval, updating, deletion, and filtering.)
@@ -395,5 +395,17 @@ Frontend (React + Vite)
     - App.jsx: groups private routes (/dashboard and /projects/:projectId/tasks) inside ProtectedRoute.
     - Outlet: renders the requested private page when the user is authenticated.
 
-* Control access to protected pages or routes.
-* Styles Project
+
+* Styles Project:
+
+    1. NavBar	Navigation and layout (logo)
+    2. HomePage	Welcome page
+    3. Login	Login form
+    4. Register	Registration form
+    5. DashboardProject	Projects and project creation
+    6. ProjectTasks	Tasks and potential collaborators
+    7. Responsive Design
+
+* Deployment:
+    - deployed backend web service on Render.
+    - deployed frontend static site on Render.

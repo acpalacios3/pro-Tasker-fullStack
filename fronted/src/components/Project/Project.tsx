@@ -1,4 +1,12 @@
+import { useNavigate } from "react-router";
+
 export default function Project({ project, onEdit, onDelete }) {
+    
+    // navigate to project yasks
+    const navigate = useNavigate();
+    const handleTask = () => {
+        navigate(`/projects/${project._id}/tasks`);
+    }
 
     return (
         <div>
@@ -31,6 +39,12 @@ export default function Project({ project, onEdit, onDelete }) {
             <button onClick={() => onDelete(project._id)}>
                 Delete
             </button>
+
+            <button onClick={handleTask}>
+                Task
+            </button>
+
+
         </div>
     );
 }

@@ -9,6 +9,8 @@ export default function Login({ setUser }) {
     // use useContext to access data and functions from the context
     const { login } = useContext(AuthContext);
 
+    const [error, setError] = useState("");
+
     const [form, setForm] = useState({
         password: '',
         email: ''
@@ -24,6 +26,8 @@ export default function Login({ setUser }) {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        setError("");
+
         try {
             // send off our form data to our login route (in our backend)
             const data = await loginUser(form);
@@ -35,6 +39,7 @@ export default function Login({ setUser }) {
             navigate("/")
         } catch (error) {
             console.error(error.message);
+            setError(error.message);
         }
     }
 
@@ -64,7 +69,12 @@ export default function Login({ setUser }) {
                     required
                 />
 
-                <button type="submit">Login</button>
+                <button type="submit">
+                    Login
+                </button>
+                
+                {/* Display Login error */}
+                {error && <p style={{ color: "red" }}>{error}</p>}
             </form>
         </div>
     )

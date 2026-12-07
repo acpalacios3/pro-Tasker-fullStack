@@ -2,6 +2,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import logo from "../assets/pro-tasker-logo.png";
 
 export default function NavBar() {
 
@@ -12,33 +13,55 @@ export default function NavBar() {
     }
 
     return (
-        
-        <ul>
-            <div>
-                {isAuthenticated && "Welcome " + user?.username + "!"}
-            </div>
+        <nav className="navbar">
 
-            {isAuthenticated &&
-                <>
-                    <li>
-                        <Link to="/">Home</Link>
-                    </li>
-                    <li onClick={handleClick} id="logout">
-                        Logout
-                    </li>
-                </>
-            }
+            {/* Brand */}
+            <Link to="/" className="navbar-brand">
+                <img src={logo} alt="Pro-Tasker" />
+            </Link>
 
-            {!isAuthenticated &&
-                <>
-                    <li>
-                        <Link to="/login">Login</Link>
-                    </li>
-                    <li>
-                        <Link to="/register">Register</Link>
-                    </li>
-                </>
-            }
-        </ul>
+            {/* Navigation links */}
+            <ul className="navbar-links">
+
+                {/* Navigation for authenticated users */}
+                {isAuthenticated ? (
+                    <>
+                        <li>
+                            <Link to="/">Home</Link>
+                        </li>
+
+                        <li>
+                            <Link to="/dashboard">Dashboard</Link>
+                        </li>
+
+                        <li>
+                            <button onClick={logout} className="navbar-logout">
+                                Logout
+                            </button>
+                        </li>
+
+                        <li className="navbar-welcome">
+                            Welcome {user?.username}!
+                        </li>
+                    </>
+                ) : (
+                    /* Navigation for unauthenticated users */
+                    <>
+                        <li>
+                            <Link to="/">Home</Link>
+                        </li>
+
+                        <li>
+                            <Link to="/login">Login</Link>
+                        </li>
+
+                        <li>
+                            <Link to="/register">Register</Link>
+                        </li>
+                    </>
+                )}
+
+            </ul>
+        </nav>
     );
 }

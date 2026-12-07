@@ -29,6 +29,8 @@ export default function Task({ task, onEdit, onDelete}) {
                 <button onClick={() => onDelete(task._id)}>
                     Delete
                 </button>
+                 
+                 
                 
             </div>
 

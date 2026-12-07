@@ -1,4 +1,92 @@
 /* ======================== */
+/* GLOBAL STYLES */
+/* ======================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fc;
+    color: #334155;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* ========================  */
+/* NAVBAR - LOGO */
+/* ======================== */
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ======================== */
+/* NAVBAR */
+/* ======================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 30px;
+    background-color: white;
+    border-bottom: 2px solid #6d5ce8;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar-links a:hover {
+    color: #6d5ce8;
+}
+
+.navbar-welcome {
+    color: #334155;
+    font-weight: 600;
+}
+
+.navbar-logout {
+    background-color: #6d5ce8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+}
+
+.navbar-logout:hover {
+    background-color: #5545c7;
+}
+
+
+/* ======================== */
 /* User */
 /* ======================= */
 
@@ -10,7 +98,7 @@
 
 
 /* =========================== */
- /* Project Form */
+/* Project Form */
 /* =========================== */
 
 .project-form-container {
@@ -40,7 +128,7 @@
 
 .project-form textarea {
     min-height: 80px;
-   }
+}
 
 .project-form button {
     padding: 10px;

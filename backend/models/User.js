@@ -20,6 +20,12 @@ const userSchema = new Schema({
     type: String,
     required: true,    
     minlength: 8,
+  },
+  // adding a field for user roles (authorization)
+  role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user'
   }
 });
 
