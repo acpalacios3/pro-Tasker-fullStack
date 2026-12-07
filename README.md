@@ -283,12 +283,34 @@ Frontend (React + Vite)
 
 * Retrieve Projects (ok)
 
-    - getProjects() function in the service src/services/projectService.js. fetches the projects from the backend.(fetch /api/projects, method: "GET")
-    - DashboardProject.jsx the service is connected to the backend and receives the projects and stores them in the projects state.
-    - ProjectList.jsx iterates through the list and its Edit and Delete buttons.
-    - Project.jsx displays the data for each project.
+  - projectService.js (src/services/projectService.js):
+    - getProjects(): sends a GET request to the backend to fetch all projects (/api/projects, method: "GET").
 
- * Update Project
+- DashboardProject.jsx:
+    - Calls getProjects(), receives the projects from the backend, and stores them in the projects state.
+
+- ProjectList.jsx:
+    - Iterates through the projects array using map() and renders a Project component for each project.
+    - Passes the onEdit and onDelete functions to the Project component.
+
+- Project.jsx:
+    - Displays the data for each project.
+    - Renders the Edit and Delete buttons.
+
+* Update Project: (ok)
+    
+- updateProject(): sends a PUT request to the backend to update an existing project (/api/projects/:id endpoint).
+
+- ProjectForm.jsx:
+    - handleChange: updates the form fields as the user types.
+    - handleSubmit: sends the form data and selected project to the parent component, DashboardProject.jsx.
+
+- DashboardProject.jsx:
+    - useState: stores the project selected for editing.
+    - updateProject(): calls the service to update the project in the backend.
+    - getProjects(): fetches the updated project list from the backend.
+        
+
  * Delete Project
   
 * Implement Task

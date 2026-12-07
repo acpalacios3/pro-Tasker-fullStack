@@ -46,3 +46,27 @@ export const getProjects = async (token) => {
     // returns the received projects
     return data;
 };
+
+
+
+
+// Update an existing project (This function communicates with the PUT /api/projects/:id endpoint.)
+export const updateProject = async (id, projectData, token) => {
+
+    const response = await fetch(`${BASE_URL}/api/projects/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(projectData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error updating project");
+    }
+
+    return data;
+};

@@ -74,24 +74,22 @@ export const getProject = async (req, res) => {
 // PUT /api/project/:id - Update a project
 export const updateProject = async (req, res) => {
     try {
+        
+        const project = await Project.findById(req.params.id)
 
-        // This needs an authorization check
-        // findByIdAndUpdate(): finds the product and updates it.
-        // returnDocument: 'after' : returns the document after updating it.
-        // { returnDocument: 'after' } is similar to { new: true }. It returns the updated document.
-        const project = await Project.findByIdAndUpdate(req.params.id, req.body, { returnDocument: "after", runValidators: true });
-
-        //check if project exists
+       //check if project exists
         if (!project) {
             return res.status(404).json({ message: 'No Project found with this id!' });
         }
 
         // check if the logged-in user owns the project   
-        if (project.owner.toString != req.user._id.toString) {
+        if (project.owner.toString() != req.user._id.toString()) {
             return res.status(403).json({ message: 'User is not authorized to update this Project' });
         }
 
-
+        // findByIdAndUpdate(): finds the project and updates it.
+        // returnDocument: 'after' : returns the document after updating it.
+        // { returnDocument: 'after' } is similar to { new: true }. It returns the updated document.
         // update the project after authorization
         const updatedProject = await Project.findByIdAndUpdate(
             req.params.id,
@@ -103,7 +101,7 @@ export const updateProject = async (req, res) => {
 
         return res.status(200).json({
             message: "Project update successfully!",
-            project
+            project: updatedProject
         });
 
     } catch (err) {

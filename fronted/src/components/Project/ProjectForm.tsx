@@ -1,12 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-export default function ProjectForm({ onSubmit }) {
+export default function ProjectForm({ onSubmit, projectToEdit }) {
 
     // Store form data
     const [formData, setFormData] = useState({
         name: "",
         description: ""
     });
+
+
+    // (PUT) load project data when a project is selected for editing
+    useEffect(() => {
+
+        if (projectToEdit) {
+            setFormData({
+                name: projectToEdit.name || "",
+                description: projectToEdit.description || ""
+            });
+        } else {
+            setFormData({
+                name: "",
+                description: ""
+            });
+        }
+
+    }, [projectToEdit]);
+
 
     // Update form data when user types
     const handleChange = (event) => {
@@ -16,11 +35,14 @@ export default function ProjectForm({ onSubmit }) {
         });
     };
 
+
     // Handle form submission
     const handleSubmit = (event) => {
         event.preventDefault(); //prevents the browser from reloading the page
 
-        onSubmit(formData); //sends the form data to the parent component; in this case, the parent component of ProjectForm.jsx is DashboardProject.jsx
+        //sends the form data and selected project to the parent component; in this case, the parent component of ProjectForm.jsx is DashboardProject.jsx
+        // projectToEdit identifies the project to be update. If it is null, if it is null a new project is created.
+        onSubmit(formData, projectToEdit); 
 
         // Clear the form
         setFormData({
@@ -31,7 +53,7 @@ export default function ProjectForm({ onSubmit }) {
 
     return (
         <div className="project-form-container">
-            <h2>Create Project</h2>
+            <h2>{projectToEdit ? "Edit Project" : "Create Project"}</h2>
 
             <form className="project-form" onSubmit={handleSubmit}>
 
@@ -57,7 +79,9 @@ export default function ProjectForm({ onSubmit }) {
                     />
                 </div>
 
-                <button type="submit">Submit Project</button>
+                <button type="submit">
+                    {projectToEdit ? "Update Project" : "Create Project"}
+                </button>
 
             </form>
         </div>

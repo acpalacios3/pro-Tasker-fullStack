@@ -1,8 +1,9 @@
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { createProject, getProjects } from "../services/projectService";
+import { createProject, getProjects, updateProject } from "../services/projectService";
 import ProjectForm from "../components/Project/ProjectForm";
 import ProjectList from "../components/Project/ProjectList";
+
 
 export default function DashboardProject() {
 
@@ -13,26 +14,38 @@ export default function DashboardProject() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(""); 
 
-    // state for storing projects received from the backend
+    // (GET )state for storing projects received from the backend
     const [projects, setProjects] = useState([]);
+
+    // (PUT) store the project selected for editing
+    const [selectedProject, setSelectedProject] = useState(null);
     
-        // create a new project in backend Mongodb
-    const handleAddProject = async (formData) => {
+        // (POST, PUT) handle project creation and update 
+    const handleProjectSubmit = async (formData, projectToEdit) => {
         try {
             setError("");
             setSuccess("");
-            // send project data to the backend
-            await createProject(formData, token);
 
+            // check if it is updating or creating a project
+            if (projectToEdit) {
+                await updateProject(projectToEdit._id, formData, token);
+                setSuccess("Project updated successfully!");
+            } else {
+                // send project data to the backend
+                await createProject(formData, token);
+                setSuccess("Project created successfully!");
+            }
+            
 
-            // After successfully creating a project, it is necessary to check the updated list of projects again.
+            // (GET, POST ) refres the project list
             //================================== */  
             const data = await getProjects(token);
             setProjects(data);
             //==================================
 
+            // clear the selected project
+            selectedProject(null);
             
-            setSuccess("Project created successfully!");
 
 
         } catch (err) {
@@ -41,7 +54,16 @@ export default function DashboardProject() {
     };
 
 
-    // get all projects from the backend
+// (PUT) select a project to edit
+    const handleEditProject = (project) => {
+        setSelectedProject(project); //select the project
+
+        setSuccess("");
+        setError("");
+    };
+
+
+    // get projects from the backend
     useEffect(() => {
 
     const loadProjects = async () => {
@@ -67,13 +89,22 @@ export default function DashboardProject() {
             {success && <p>{success}</p>}
             {error && <p>{error}</p>}
 
-            {/* Project creation form */}
-            <ProjectForm onSubmit={handleAddProject} />
+            {/* Project form */}
+            {/* <ProjectForm onSubmit={handleAddProject}  */}
+            <ProjectForm 
+                        onSubmit={handleProjectSubmit} 
+                        
+                        // (PUT) submit the project via the form for edit
+                        //selectedProject: is the state of the selected project.
+                        // projectToEdit: is the prop that indicates that this project will be used for editing.
+                        projectToEdit ={selectedProject} 
+            />
 
             {/* Display project list */}
             <ProjectList
                 projects={projects}
-                onEdit={(project) => console.log("Edit project:", project)}
+                // onEdit={handleAddProject}
+                onEdit={handleEditProject}
                 onDelete={(id) => console.log("Delete project:", id)}
             />
 
