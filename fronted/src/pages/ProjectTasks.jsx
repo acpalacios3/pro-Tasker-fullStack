@@ -1,8 +1,9 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { createTask } from "../services/taskService";
+import { createTask, getTasks } from "../services/taskService";
 import TaskForm from "../components/Task/TaskForm";
+import TaskList from "../components/Task/TaskList";
 
 export default function ProjectTasks() {
 
@@ -16,6 +17,29 @@ export default function ProjectTasks() {
     const [success, setSuccess] = useState("");
     const [error, setError] = useState("");
 
+    // store tasks received from the backend
+    const [tasks, setTasks] = useState([]);
+
+    // get all tasks belonging to the selected project
+    useEffect(() => {
+
+        const loadTasks = async () => {
+            try {
+                const data = await getTasks(projectId, token);
+                setTasks(data);
+
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        if (projectId && token) {
+            loadTasks();
+        }
+
+    }, [projectId, token]); // re-run the query if the project or token changes
+
+
     // create a new task in the backend
     const handleAddTask = async (formData) => {
         try {
@@ -24,6 +48,10 @@ export default function ProjectTasks() {
 
             // send task data to the backend
             await createTask(projectId, formData, token);
+
+            // refresh the task list
+            const data = await getTasks(projectId, token);
+            setTasks(data);
 
             setSuccess("Task created successfully!");
 
@@ -41,6 +69,8 @@ export default function ProjectTasks() {
 
             {/* Task creation form */}
             <TaskForm onSubmit={handleAddTask} />
+            {/* Display task list */}
+            <TaskList tasks={tasks} />
 
         </div>
     );

@@ -330,24 +330,31 @@ Frontend (React + Vite)
   
 * Implement Task from frontend: 
 
-* Create Project: http://localhost:5173/:projectId/tasks (ok)  
-* taskService.js (src/services/taskService.js):
-    - createTask(): sends a POST request to the backend to create a task inside a specific project (/api/projects/:projectId/tasks endpoint).
+* Create Task: http://localhost:5173/:projectId/tasks (ok)  
+    - taskService.js (src/services/taskService.js):
+        - createTask(): sends a POST request to the backend to create a task inside a specific project (/api/projects/:projectId/tasks endpoint).
 
-* TaskForm.jsx:
-    - useState: stores the task form data (title, description, status, and dueDate).
-    - handleChange: updates the form fields as the user types.
-    - handleSubmit: sends the form data to the parent component, ProjectTasks.jsx.
-* ProjectTasks.jsx:
-    - useParams(): retrieves the project ID from the URL.
-    - useContext(): retrieves the authentication token from AuthContext.
-    - handleAddTask(): receives the form data and calls createTask() to send the new task to the backend.
-    - Displays success or error messages after the operation.
+    - TaskForm.jsx:
+        - useState: stores the task form data (title, description, status, and dueDate).
+        - handleChange: updates the form fields as the user types.
+        - handleSubmit: sends the form data to the parent component, ProjectTasks.jsx.
+    - ProjectTasks.jsx:
+        - useParams(): retrieves the project ID from the URL.
+        - useContext(): retrieves the authentication token from AuthContext.
+        - handleAddTask(): receives the form data and calls createTask() to send the new task to the backend.
+        - Displays success or error messages after the operation.
 
 
-    - Retrieve Projects 
-    - Update Project: 
-    - Delete Project 
+* Retrieve Projects (ok)
+    - taskService.js: getTasks() sends a GET request to the backend to retrieve tasks belonging to a project.
+    - TaskList.jsx: iterates through the tasks array using map() and renders each Task component.
+    - Task.jsx: displays task information (title, description, status, and due date).
+    - ProjectTasks.jsx: calls getTasks(), stores the tasks in state, and refreshes the list after creating a new task.
+    - App.css: adds basic styling to organize each task.
+
+
+* Update Project: 
+* Delete Project 
 
 * Verify identity and session validity.
 * Control access to protected pages or routes.

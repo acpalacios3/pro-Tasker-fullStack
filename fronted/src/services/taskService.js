@@ -25,4 +25,26 @@ export const createTask = async (projectId, taskData, token) => {
     return data;
 };
 
+// get all tasks belonging to a project
+export const getTasks = async (projectId, token) => {
+
+    const response = await fetch(
+        `${BASE_URL}/api/projects/${projectId}/tasks`,
+        {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error getting tasks");
+    }
+
+    return data;
+};
+
 
