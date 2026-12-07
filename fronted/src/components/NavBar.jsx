@@ -12,6 +12,7 @@ export default function NavBar() {
     }
 
     return (
+        
         <ul>
             <div>
                 {isAuthenticated && "Welcome " + user?.username + "!"}

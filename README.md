@@ -151,9 +151,9 @@ http://localhost:3001
 - API endpoints can be tested using Postman.
 - Testing screens are located in the 'images-tester-postman' folder.
 
-*****************************************************************************
+*******************************************************
 ## 2. FRONTEND
-*****************************************************************************
+*******************************************************
 
 ### Configuration and structure
 
@@ -283,19 +283,19 @@ Frontend (React + Vite)
 
 * Retrieve Projects (ok)
 
-  - projectService.js (src/services/projectService.js):
-    - getProjects(): sends a GET request to the backend to fetch all projects (/api/projects, method: "GET").
+    - projectService.js (src/services/projectService.js):
+        - getProjects(): sends a GET request to the backend to fetch all projects (/api/projects, method: "GET").
 
-- DashboardProject.jsx:
-    - Calls getProjects(), receives the projects from the backend, and stores them in the projects state.
+    - DashboardProject.jsx:
+        - Calls getProjects(), receives the projects from the backend, and stores them in the projects state.
 
-- ProjectList.jsx:
-    - Iterates through the projects array using map() and renders a Project component for each project.
-    - Passes the onEdit and onDelete functions to the Project component.
+    - ProjectList.jsx:
+        - Iterates through the projects array using map() and renders a Project component for each project.
+        - Passes the onEdit and onDelete functions to the Project component.
 
-- Project.jsx:
-    - Displays the data for each project.
-    - Renders the Edit and Delete buttons.
+    - Project.jsx:
+        - Displays the data for each project.
+        - Renders the Edit and Delete buttons.
 
 * Update Project: (ok)
     
@@ -313,20 +313,20 @@ Frontend (React + Vite)
 
  * Delete Project (ok)
 
- - projectService.js:
-   - deleteProject(): sends a DELETE request to the backend to remove an existing project (/api/projects/:id endpoint).
+    - projectService.js:
+    - deleteProject(): sends a DELETE request to the backend to remove an existing project (/api/projects/:id endpoint).
 
-- Project.jsx:
-  - onDelete: sends the selected project's ID to the parent component through the Delete button.
+    - Project.jsx:
+    - onDelete: sends the selected project's ID to the parent component through the Delete button.
 
-- ProjectList.jsx:
-    - Passes the onDelete function to each Project component.
+    - ProjectList.jsx:
+        - Passes the onDelete function to each Project component.
 
-- DashboardProject.jsx:
-    - handleDeleteProject(): asks for user confirmation before deleting the project.
-    - deleteProject(): calls the service to delete the project from the backend.
-    - getProjects(): fetches the updated project list from the backend.
-    - Displays a success or error message after the operation.
+    - DashboardProject.jsx:
+        - handleDeleteProject(): asks for user confirmation before deleting the project.
+        - deleteProject(): calls the service to delete the project from the backend.
+        - getProjects(): fetches the updated project list from the backend.
+        - Displays a success or error message after the operation.
   
 * Implement Task from frontend: 
 
@@ -353,9 +353,38 @@ Frontend (React + Vite)
     - App.css: adds basic styling to organize each task.
 
 
-* Update Project: 
+* Update Project:  (ok)	
+    - updateTask(): sends a PUT request to the backend to update an existing task (/api/projects/:projectId/tasks/:taskId endpoint).
+
+    - TaskForm.jsx:
+        - handleChange: updates the form fields as the user types.
+        - useEffect: loads the selected task data into the form.
+        - handleSubmit: sends the form data and selected task to the parent component, ProjectTasks.jsx.
+
+    - TaskList.jsx and Task.jsx:
+        - Pass the onEdit function and allow users to select a task for editing.
+
+    - ProjectTasks.jsx:
+        - useState: stores the task selected for editing.
+        - handleEditTask(): selects the task to edit.
+        - updateTask(): calls the service to update the task in the backend.
+        - getTasks(): fetches the updated task list from the backend.
+
 * Delete Project 
 
-* Verify identity and session validity.
+
+* Verify User Session: (ok)
+
+    - Backend:
+        - authMiddleware(): verifies the JWT token, checking its validity and expiration.
+        - getCurrentUser() (userController.js): returns the authenticated user's information decoded from the JWT (req.user).
+        - GET /api/users/current: protected route that uses authMiddleware before executing getCurrentUser().
+    - Frontend:
+        - getCurrentUser() (authService.js): sends a GET request to /api/users/current, including the JWT token in the Authorization header, to retrieve the authenticated user's information.
+        - verifySession() (AuthContext.jsx): checks whether a token exists and calls the frontend getCurrentUser() to verify the user's session.
+        - useEffect(): calls verifySession() whenever the token changes.
+        - loading: tracks whether the session verification is in progress.
+
+
 * Control access to protected pages or routes.
 * Styles Project

@@ -2,7 +2,8 @@
 import express from "express";
 
 // Import the register function from the controller
-import { registerUser, login } from "../controllers/userController.js";
+import { registerUser, login, getCurrentUser } from "../controllers/userController.js";
+import {authMiddleware} from "../middleware/auth.js"
 
 const router = express.Router();
 
@@ -12,5 +13,9 @@ router.post("/register", registerUser);
 
 // POST /api/users/login - Authenticate a user
 router.post("/login", login);
+
+// GET /api/users/current - Get the currently authenticated user
+//The backend verifies authentication before allowing access to a route.
+router.get("/current", authMiddleware, getCurrentUser);
 
 export default router;

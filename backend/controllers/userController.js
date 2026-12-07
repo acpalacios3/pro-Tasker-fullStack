@@ -87,3 +87,14 @@ export const login = async (req, res) => {
     });
   }
 };
+
+
+// Get the currently authenticated user
+// getCurrentUser: identifies the user who has an authenticated session
+export const getCurrentUser = (req, res) => {
+
+    // Return the user information decoded from the JWT
+    return res.status(200).json({
+        user: req.user
+    });
+};

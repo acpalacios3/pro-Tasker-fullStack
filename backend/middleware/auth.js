@@ -32,7 +32,7 @@ export function authMiddleware(req, res, next) {
         // maxAge checks that the token is not older than expiration hours.
         const { data } = jwt.verify(token, secret, { maxAge: expiration });
 
-        // attach the decoded user information to the request
+        // attach the decoded user information to the request, store the user information in req.user.
         // Other routes can access this information through req.user
         req.user = data;
 
@@ -54,5 +54,7 @@ export function signToken({ username, email, _id }) {
     const payload = { username, email, _id };
 
     //  Sign the payload with the secret key and set its expiration
+    // secret: the private key stored in JWT_SECRET.
+    // expiresIn (expiration): sets how long the token will be valid
     return jwt.sign({ data: payload }, secret, { expiresIn: expiration });
 }

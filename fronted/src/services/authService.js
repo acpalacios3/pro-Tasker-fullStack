@@ -39,3 +39,27 @@ export const loginUser = async (userData) => {
 
     return data;
 };
+
+
+// get the currently authenticated user
+export const getCurrentUser = async (token) => {
+
+    // Send a GET request to verify the token and retrieve the user
+    const response = await fetch(`${BASE_URL}/api/users/current`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    // Convert the response into JSON
+    const data = await response.json();
+
+    // Handle errors returned by the backend
+    if (!response.ok) {
+        throw new Error(data.message || "Error verifying user session");
+    }
+
+    // Return the authenticated user's information
+    return data.user;
+};

@@ -10,7 +10,6 @@ import Login from "./pages/Login";
 import DashboardProject from "./pages/DashboardProject";
 import ProjectTasks from "./pages/ProjectTasks";
 import NavBar from './components/NavBar';
-import { AuthProvider } from './context/AuthContext';
 
 function App() {
     return (
