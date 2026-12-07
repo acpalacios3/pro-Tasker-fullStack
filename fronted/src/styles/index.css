@@ -96,9 +96,6 @@ button {
     padding: 40px 20px;
 }
 
-/* ==================== */
-/* HOME PAGE  */
-/* ===================== */
 .home-hero {
     gap: 60px;
     max-width: 1200px;
@@ -167,7 +164,6 @@ button {
 }
 
 
-
 /* ======================== */
 /* User */
 /* ======================= */
@@ -176,6 +172,97 @@ button {
     cursor: pointer;
     color: blue;
     text-decoration: underline;
+}
+/* ==================== */
+ /* REGISTER PAGE  */
+/* ==================== */
+
+/* Registration success message, color green */
+.form-success {
+    color: #15803d;
+    background-color: #dcfce7;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 0;
+}
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 40px 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.register-card h1 {
+    text-align: center;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.register-card > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #6d5ce8;
+}
+
+.register-button {
+    padding: 12px;
+    background-color: #6d5ce8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.register-button:hover {
+    background-color: #5545c7;
+}
+
+.form-error {
+    color: red;
+    text-align: center;
+    margin: 0;
 }
 
 

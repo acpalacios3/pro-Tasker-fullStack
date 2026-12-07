@@ -5,6 +5,8 @@ export default function Register() {
 
     const [error, setError] = useState("");
 
+    const [success, setSuccess] = useState("");
+
     // create a state called 'form' that stores the data entered by the user
     const [form, setForm] = useState({
         username: "",
@@ -26,6 +28,17 @@ export default function Register() {
             // send off our form data to our register route (in our backend)
             const data = await registerUser(form);
             console.log(data);
+
+            // Clear the form
+            setForm({
+                username: "",
+                email: "",
+                password: ""
+            });
+
+            // Display success message
+            setSuccess("Account created successfully! Please log in.");
+
         } catch (error) {
             console.error(error.message);
             setError(error.message);
@@ -33,45 +46,62 @@ export default function Register() {
     }
 
     return (
-        <div>
-            <h1>Register</h1>
+        <main className="register-container">
+            <section className="register-card">
 
-            <form onSubmit={handleSubmit}>
+                <h1>Create Your Account</h1>
+                <p>Use Pro-Tasker and start organizing your projects.</p>
 
+                <form onSubmit={handleSubmit} className="register-form">
 
-                <label htmlFor="username">Username:</label>
-                <input
-                    name="username"
-                    onChange={handleChange}
-                    value={form.username}
-                    id="username"
-                    type="text"
-                    required
-                />
+                    <div className="form-group">
+                        <label htmlFor="username">Username</label>
+                        <input
+                            name="username"
+                            onChange={handleChange}
+                            value={form.username}
+                            id="username"
+                            type="text"
+                            required
+                        />
+                    </div>
 
-                <label htmlFor="password">Password:</label>
-                <input
-                    name="password"
-                    onChange={handleChange}
-                    value={form.password}
-                    id="password"
-                    type="password"
-                    required
-                />
+                    <div className="form-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            name="email"
+                            onChange={handleChange}
+                            value={form.email}
+                            id="email"
+                            type="email"
+                            required
+                        />
+                    </div>
 
-                <label htmlFor="email">Email:</label>
-                <input
-                    name="email"
-                    onChange={handleChange}
-                    value={form.email}
-                    id="email"
-                    type="email"
-                    required
-                />
-                <button type="submit">Register</button>
-                {/* Display registration error */}
-                {error && <p style={{ color: "red" }}>{error}</p>}
-            </form>
-        </div>
+                    <div className="form-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            name="password"
+                            onChange={handleChange}
+                            value={form.password}
+                            id="password"
+                            type="password"
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" className="register-button">
+                        Register
+                    </button>
+
+                    {/* Display registration error */}
+                    {error && <p className="form-error">{error}</p>}
+
+                    {/* Display registration successfully */}
+                    {success && <p className="form-success">{success}</p>}
+
+                </form>
+            </section>
+        </main>
     );
 }
