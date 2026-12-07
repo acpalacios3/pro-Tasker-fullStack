@@ -1,4 +1,4 @@
-export default function Task({ task, onEdit}) {
+export default function Task({ task, onEdit, onDelete}) {
 
     return (
         <div className="task-card">
@@ -23,6 +23,11 @@ export default function Task({ task, onEdit}) {
                 {/* Edit task */}
                 <button onClick={() => onEdit(task)}>
                     Edit
+                </button>
+
+                {/* Delete task */}
+                <button onClick={() => onDelete(task._id)}>
+                    Delete
                 </button>
                 
             </div>

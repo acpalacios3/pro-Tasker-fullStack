@@ -1,7 +1,7 @@
 import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { createTask, getTasks, updateTask } from "../services/taskService";
+import { createTask, getTasks, updateTask, deleteTask } from "../services/taskService";
 import TaskForm from "../components/Task/TaskForm";
 import TaskList from "../components/Task/TaskList";
 
@@ -90,6 +90,44 @@ export default function ProjectTasks() {
         setError("");
     };
 
+    // Handle task deletion
+    const handleDeleteTask = async (taskId) => {
+
+        // ask for confirmation before deleting
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this task?"
+        );
+
+        // stop if the user cancels
+        if (!confirmDelete) {
+            return;
+        }
+
+        try {
+            setError("");
+            setSuccess("");
+
+            // Delete the task from the backend
+            await deleteTask(projectId, taskId, token);
+
+            // Refresh the project list
+            const data = await getTasks(projectId, token);
+            setTasks(data);
+
+
+            if (selectedTask?._id === taskId) {
+                // Clear the selected task
+                setSelectedTask(null);
+            }
+
+            setSuccess("task deleted successfully!");
+
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+
     return (
         <div>
             <h1>Project Tasks</h1>
@@ -106,6 +144,7 @@ export default function ProjectTasks() {
             {/* Display task list */}
             <TaskList tasks={tasks}
                 onEdit={handleEditTask}
+                onDelete={handleDeleteTask}
             />
 
         </div>

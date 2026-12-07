@@ -84,8 +84,6 @@ export default function DashboardProject() {
     }, [token]);
 
 
-
-
 // Handle project deletion
 const handleDeleteProject = async (id) => {
 

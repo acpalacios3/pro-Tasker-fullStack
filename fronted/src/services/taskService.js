@@ -72,3 +72,22 @@ export const updateTask = async (projectId, taskId, taskData, token) => {
 };
 
 
+// Delete an existing task
+export const deleteTask = async (projectId, taskId,token) => {
+
+    const response = await fetch(`${BASE_URL}/api/projects/${projectId}/tasks/${taskId}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error deleting task");
+    }
+
+    return data;
+};
+

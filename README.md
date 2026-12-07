@@ -187,7 +187,7 @@ Frontend (React + Vite)
 * main.jsx
 
 
-## Configuration ()
+## Configuration (ok)
 * Installation:
 * npm create vite@latest (ok)
     - react-app
@@ -370,8 +370,12 @@ Frontend (React + Vite)
         - updateTask(): calls the service to update the task in the backend.
         - getTasks(): fetches the updated task list from the backend.
 
-* Delete Project 
-
+* Delete Project: (ok)
+    - ( /projects/:projectId/tasks/:taskId endpoint)
+    - deleteTask(): sends a DELETE request to the backend to remove an existing task.
+    - handleDeleteTask(): handles the deletion from ProjectTasks.jsx and updates the task list.
+    - TaskList.jsx: calls onDelete(task._id) to pass the task ID to the parent component.
+    - ProjectTasks.jsx: receives the task ID and executes the deletion through deleteTask().
 
 * Verify User Session: (ok)
 
