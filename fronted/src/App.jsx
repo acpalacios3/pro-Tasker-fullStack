@@ -11,6 +11,8 @@ import DashboardProject from "./pages/DashboardProject";
 import ProjectTasks from "./pages/ProjectTasks";
 import NavBar from './components/NavBar';
 
+import ProtectedRoute from './components/ProtectedRoute';
+
 function App() {
     return (
        
@@ -25,8 +27,11 @@ function App() {
                 <Route path="/login" element={<Login />} />
 
                 {/* Project pages */}
-                <Route path="/dashboard" element={<DashboardProject />} />
-                <Route path="/projects/:projectId/tasks" element={<ProjectTasks />} />
+                {/* Protected project routes */}
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/dashboard" element={<DashboardProject />} />
+                    <Route path="/projects/:projectId/tasks" element={<ProjectTasks />} />
+                </Route>
             </Routes>
         </BrowserRouter>
      

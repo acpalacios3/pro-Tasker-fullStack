@@ -3,6 +3,8 @@ import { registerUser } from "../services/authService";
 
 export default function Register() {
 
+    const [error, setError] = useState("");
+
     // create a state called 'form' that stores the data entered by the user
     const [form, setForm] = useState({
         username: "",
@@ -18,12 +20,15 @@ export default function Register() {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        setError("");
+
         try {
             // send off our form data to our register route (in our backend)
             const data = await registerUser(form);
             console.log(data);
         } catch (error) {
             console.error(error.message);
+            setError(error.message);
         }
     }
 
@@ -64,6 +69,8 @@ export default function Register() {
                     required
                 />
                 <button type="submit">Register</button>
+                {/* Display registration error */}
+                {error && <p style={{ color: "red" }}>{error}</p>}
             </form>
         </div>
     );

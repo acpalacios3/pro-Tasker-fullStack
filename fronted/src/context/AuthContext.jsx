@@ -60,7 +60,7 @@ export function AuthProvider({ children }) {
 
 
     // check authentication status
-    const isAuthenticated = Boolean(user, token);
+    const isAuthenticated = Boolean(user && token);
 
     // handle user login
     const login = (userData, authToken) => {

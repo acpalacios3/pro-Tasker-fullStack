@@ -390,5 +390,10 @@ Frontend (React + Vite)
         - loading: tracks whether the session verification is in progress.
 
 
+* Protected Routes: (ok)
+    - Frontend: ProtectedRoute.jsx: checks the user's authentication status through AuthContext and redirects unauthenticated users to /login.     
+    - App.jsx: groups private routes (/dashboard and /projects/:projectId/tasks) inside ProtectedRoute.
+    - Outlet: renders the requested private page when the user is authenticated.
+
 * Control access to protected pages or routes.
 * Styles Project
