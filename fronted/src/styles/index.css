@@ -85,6 +85,88 @@ button {
     background-color: #5545c7;
 }
 
+/* ==================== */
+/* HOME PAGE  */
+/* ==================== */
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 40px 20px;
+}
+
+/* ==================== */
+/* HOME PAGE  */
+/* ===================== */
+.home-hero {
+    gap: 60px;
+    max-width: 1200px;
+}
+
+.home-content h1 {
+    font-size: 44px;
+    line-height: 1.2;
+}
+
+.home-content h2 {
+    font-size: 23px;
+}
+
+.home-content p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.home-image img {
+    max-width: 540px;
+}
+
+
+.home-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.home-button {
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.home-button.primary {
+    background-color: #6d5ce8;
+    color: white;
+}
+
+.home-button.secondary {
+    border: 2px solid #6d5ce8;
+    color: #6d5ce8;
+}
+
+/* HOME PAGE - RESPONSIVE */
+@media (max-width: 768px) {
+    .home-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-content h1 {
+        font-size: 30px;
+    }
+
+    .home-buttons {
+        justify-content: center;
+    }
+
+    .home-image img {
+        max-width: 350px;
+    }
+}
+
+
 
 /* ======================== */
 /* User */

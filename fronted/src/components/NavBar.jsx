@@ -17,7 +17,7 @@ export default function NavBar() {
 
             {/* Brand */}
             <Link to="/" className="navbar-brand">
-                <img src={logo} alt="Pro-Tasker" />
+                 <img src={logo} alt="Pro-Tasker" />
             </Link>
 
             {/* Navigation links */}
