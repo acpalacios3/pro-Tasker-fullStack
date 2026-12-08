@@ -11,11 +11,16 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // setup cors options with origins
+// let allowedOrigins = {
+//   origin: [
+//   "http://localhost:5173",
+//    process.env.CLIENT_ORIGIN
+// ]
+// }
+
+// setup cors options with origins
 let allowedOrigins = {
-  origin: [
-  "http://localhost:5173",
-   process.env.CLIENT_ORIGIN
-]
+  origin: process.env.CLIENT_ORIGIN
 }
 
 // configure cors as a middleware
