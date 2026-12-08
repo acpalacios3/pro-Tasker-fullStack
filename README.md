@@ -439,8 +439,29 @@ Frontend (React + Vite)
    - Responsive Design
 
 #### Deployment:
-    - deployed backend web service on Render:
+
+##### deployed backend web service on Render:
     https://pro-tasker-fullstack-wloc.onrender.com
 
-    - deployed frontend static site on Render:
+* Render settings:
+    - Name Web Service: pro-Tasker-fullStack 
+    - Root Directory: backend
+    - Build Command:npm install
+    - Start Command: node server.js
+    - Environment Variables
+        - JWT_SECRET
+        - MONGO_URI
+        - PORT
+        - CLIENT_ORIGIN = Add our frontend origin url
+
+##### deployed frontend static site on Render:
     https://pro-tasker-fullstack-1-z86b.onrender.com
+
+* Render settings:
+    - Name Static Site: pro-Tasker-fullStack-1 
+    - Root Directory: fronted/
+    - Build Command: npm run build
+    - Publish Directory: dist
+    - Environment Variables:
+        - VITE_BASE_URL : Add our backend origin url
+
