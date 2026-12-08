@@ -1,6 +1,6 @@
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { createProject, getProjects, updateProject, deleteProject } from "../services/projectService";
+import { createProject, getProjects, updateProject, deleteProject, addCollaborator } from "../services/projectService";
 import ProjectForm from "../components/Project/ProjectForm";
 import ProjectList from "../components/Project/ProjectList";
 
@@ -129,6 +129,37 @@ const handleDeleteProject = async (id) => {
     }
 };
 
+
+// Handle adding a collaborator to a project
+const handleAddCollaborator = async (projectId, email) => {
+    try {
+        setError("");
+        setSuccess("");
+
+        await addCollaborator(projectId, email, token);
+
+        // Refresh the project list
+        const data = await getProjects(token);
+
+        // Sort projects from newest to oldest
+        const sortedProjects = [...data].sort(
+            (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+        setProjects(sortedProjects);
+        setSuccess("Collaborator added successfully!");
+
+        return { success: true };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: err.message
+        };
+    }
+};
+
+
     return (
         <div>
             <h1>My Projects</h1>
@@ -153,6 +184,7 @@ const handleDeleteProject = async (id) => {
                 onEdit={handleEditProject}
                 // onDelete={(id) => console.log("Delete project:", id)}
                 onDelete={handleDeleteProject}
+                onAddCollaborator={handleAddCollaborator}
             />
 
         </div>

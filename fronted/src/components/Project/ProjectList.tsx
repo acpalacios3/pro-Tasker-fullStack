@@ -1,6 +1,6 @@
 import Project from "./Project";
 
-export default function ProjectList({ projects, onEdit, onDelete }) {
+export default function ProjectList({ projects, onEdit, onDelete, onAddCollaborator  }) {
 
     return (
         <div>
@@ -12,6 +12,7 @@ export default function ProjectList({ projects, onEdit, onDelete }) {
                     project={project}
                     onEdit={onEdit}
                     onDelete={onDelete}
+                    onAddCollaborator={onAddCollaborator}
                 />
             ))}
         </div>

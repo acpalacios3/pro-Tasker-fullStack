@@ -406,6 +406,17 @@ Frontend (React + Vite)
    - ProjectTasks	Tasks and potential collaborators
    - Responsive Design
 
+* Manage Project Collaborators: (in progress)
+    - Create Collaborators by email: (ok)
+        - Backend:
+            - addCollaborator() (projectController.js): validates and adds registered users to a project.
+            - POST /api/projects/:id/collaborators: protected route using authMiddleware.
+        - Frontend:
+            - addCollaborator() (projectService.js): sends the collaborator's email and JWT token to the backend.
+            - handleAddCollaborator() (DashboardProject.jsx): handles the request and refreshes the project list.
+            - ProjectList.jsx and Project.jsx: provide the email form, button, and success/error messages.
+            - index.css: styles the collaborator form and messages.
+
 * Deployment:
     - deployed backend web service on Render.
     - deployed frontend static site on Render.

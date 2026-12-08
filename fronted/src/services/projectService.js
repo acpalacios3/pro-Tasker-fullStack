@@ -109,3 +109,25 @@ export const deleteProject = async (id, token) => {
 
     return data;
 };
+
+
+// Add a collaborator to a project
+export const addCollaborator = async (projectId, email, token) => {
+
+    const response = await fetch(`${BASE_URL}/api/projects/${projectId}/collaborators`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ email })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error adding collaborator");
+    }
+
+    return data;
+};

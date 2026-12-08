@@ -1,12 +1,41 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
-export default function Project({ project, onEdit, onDelete }) {
+export default function Project({ project, onEdit, onDelete, onAddCollaborator }) {
 
     // navigate to project yasks
     const navigate = useNavigate();
+
+    // Store collaborator email
+    const [collaboratorEmail, setCollaboratorEmail] = useState("");
+    // Store collaborator messages
+    const [collaboratorMessage, setCollaboratorMessage] = useState("");
+    const [collaboratorError, setCollaboratorError] = useState(false);
+
     const handleTask = () => {
         navigate(`/projects/${project._id}/tasks`);
     }
+
+    // Handle adding a collaborator
+    const handleAddCollaborator = async (event) => {
+        event.preventDefault();
+
+        if (!collaboratorEmail.trim()) return;
+
+        setCollaboratorMessage("");
+
+        const result = await onAddCollaborator(project._id, collaboratorEmail);
+
+        if (result.success) {
+            setCollaboratorEmail("");
+            setCollaboratorMessage("Collaborator added successfully!");
+            setCollaboratorError(false);
+        } else {
+            setCollaboratorMessage(result.message);
+            setCollaboratorError(true);
+        }
+    };
+
 
     return (
         <div className="project-card">
@@ -28,6 +57,27 @@ export default function Project({ project, onEdit, onDelete }) {
                     ))}
                 </ul>
             </div>
+
+            {/* Add a collaborator */}
+            <form onSubmit={handleAddCollaborator} className="collaborator-form">
+                <input
+                    type="email"
+                    placeholder="Enter registered user's email"
+                    value={collaboratorEmail}
+                    onChange={(event) => setCollaboratorEmail(event.target.value)}
+                    required
+                />
+
+                <button type="submit">Add Collaborator</button>
+            </form>
+
+
+            {/* Display collaborator success or error message */}
+            {collaboratorMessage && (
+                <p className={collaboratorError ? "collaborator-error" : "collaborator-success"}>
+                    {collaboratorMessage}
+                </p>
+            )}
 
             <p>
                 Created: {new Date(project.createdAt).toLocaleDateString()}
