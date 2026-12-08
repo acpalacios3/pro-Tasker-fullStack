@@ -35,19 +35,23 @@ export default function DashboardProject() {
                 await createProject(formData, token);
                 setSuccess("Project created successfully!");
             }
-            
+
 
             // (GET, POST ) refres the project list
             //================================== */  
             const data = await getProjects(token);
-            setProjects(data);
+
+            // Sort projects from newest to oldest
+            const sortedProjects = [...data].sort(
+                (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+            );
+
+            setProjects(sortedProjects);
             //==================================
 
             // clear the selected project
-            selectedProject(null);
-            
-
-
+            setSelectedProject(null);
+         
         } catch (err) {
             setError(err.message);
         }
@@ -69,7 +73,12 @@ export default function DashboardProject() {
     const loadProjects = async () => {
         try {
             const data = await getProjects(token);
-            setProjects(data);
+            // Sort projects from newest to oldest
+            const sortedProjects = [...data].sort(
+                (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+            );
+
+            setProjects(sortedProjects);
             console.log("Projects:", data);
 
         } catch (err) {
@@ -106,7 +115,12 @@ const handleDeleteProject = async (id) => {
 
         // Refresh the project list
         const data = await getProjects(token);
-        setProjects(data);
+        // Sort projects from newest to oldest
+            const sortedProjects = [...data].sort(
+                (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+            );
+
+            setProjects(sortedProjects);
 
         setSuccess("Project deleted successfully!");
 
