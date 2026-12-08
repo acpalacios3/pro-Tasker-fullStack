@@ -1,4 +1,4 @@
-#PROJECT - Full-Stack MERN Application
+# PROJECT - Full-Stack MERN Application
 
 ## Overview
 
@@ -439,5 +439,8 @@ Frontend (React + Vite)
    - Responsive Design
 
 #### Deployment:
-    - deployed backend web service on Render.
-    - deployed frontend static site on Render.
+    - deployed backend web service on Render:
+    https://pro-tasker-fullstack-wloc.onrender.com
+
+    - deployed frontend static site on Render:
+    https://pro-tasker-fullstack-1-z86b.onrender.com
