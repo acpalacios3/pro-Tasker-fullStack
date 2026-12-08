@@ -99,28 +99,28 @@ export default function TaskForm({ onSubmit, taskToEdit }) {
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                >
-                    <option value="To Do">To Do</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Done">Done</option>
-                </select>
-            </div>
+                    >
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
 
-            <div className="task-field">
-                <label>Due Date:</label>
-                <input
-                    type="date"
-                    name="dueDate"
-                    value={formData.dueDate}
-                    onChange={handleChange}
-                />
-            </div>
+                <div className="task-field">
+                    <label>Due Date:</label>
+                    <input
+                        type="date"
+                        name="dueDate"
+                        value={formData.dueDate}
+                        onChange={handleChange}
+                    />
+                </div>
 
-            <button type="submit">
-                {taskToEdit ? "Update Task" : "Create Task"}
-            </button>
+                <button type="submit" className="task-submit-button">
+                    {taskToEdit ? "Update Task" : "Create Task"}
+                </button>
 
-        </form>
-    </div>
-);
+            </form>
+        </div>
+    );
 }
