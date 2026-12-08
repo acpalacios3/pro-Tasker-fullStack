@@ -399,10 +399,10 @@ Frontend (React + Vite)
 * Styles Project:
 
     1. NavBar	Navigation and layout (logo)
-    2. HomePage	Welcome page
-    3. Login	Login form
-    4. Register	Registration form
-    5. DashboardProject	Projects and project creation
+    2. HomePage	Welcome page (image)
+    3. Register	Registration form
+    4. Login	Login form
+    4. DashboardProject	Projects and project creation
     6. ProjectTasks	Tasks and potential collaborators
     7. Responsive Design
 

@@ -3,7 +3,6 @@ import { loginUser } from "../services/authService";
 import { useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
 
-
 export default function Login({ setUser }) {
 
     // use useContext to access data and functions from the context
@@ -44,38 +43,48 @@ export default function Login({ setUser }) {
     }
 
     return (
-        <div>
-            <h1>Login</h1>
+        <main className="login-container">
+            <section className="login-card">
 
-            <form onSubmit={handleSubmit}>
+                <h1>Welcome Back!</h1>
 
-                <label htmlFor="email">Email:</label>
-                <input
-                    name="email"
-                    onChange={handleChange}
-                    value={form.email}
-                    id="email"
-                    type="email"
-                    required
-                />
+                <p>Log in to continue managing your projects.</p>
 
-                <label htmlFor="password">Password:</label>
-                <input
-                    name="password"
-                    onChange={handleChange}
-                    value={form.password}
-                    id="password"
-                    type="password"
-                    required
-                />
+                <form onSubmit={handleSubmit} className="login-form">
 
-                <button type="submit">
-                    Login
-                </button>
-                
-                {/* Display Login error */}
-                {error && <p style={{ color: "red" }}>{error}</p>}
-            </form>
-        </div>
-    )
+                    <div className="form-group">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            name="email"
+                            onChange={handleChange}
+                            value={form.email}
+                            id="email"
+                            type="email"
+                            required
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="password">Password</label>
+                        <input
+                            name="password"
+                            onChange={handleChange}
+                            value={form.password}
+                            id="password"
+                            type="password"
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" className="login-button">
+                        Login
+                    </button>
+
+                    {/* Display Login error */}
+                    {error && <p className="form-error">{error}</p>}
+
+                </form>
+            </section>
+        </main>
+    );
 }

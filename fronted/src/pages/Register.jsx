@@ -4,7 +4,7 @@ import { registerUser } from "../services/authService";
 export default function Register() {
 
     const [error, setError] = useState("");
-
+    
     const [success, setSuccess] = useState("");
 
     // create a state called 'form' that stores the data entered by the user
@@ -28,16 +28,16 @@ export default function Register() {
             // send off our form data to our register route (in our backend)
             const data = await registerUser(form);
             console.log(data);
+                    
+        // Clear the form
+        setForm({
+            username: "",
+            email: "",
+            password: ""
+        });
 
-            // Clear the form
-            setForm({
-                username: "",
-                email: "",
-                password: ""
-            });
-
-            // Display success message
-            setSuccess("Account created successfully! Please log in.");
+        // Display success message
+        setSuccess("Account created successfully! Please log in.");
 
         } catch (error) {
             console.error(error.message);
@@ -96,8 +96,8 @@ export default function Register() {
 
                     {/* Display registration error */}
                     {error && <p className="form-error">{error}</p>}
-
-                    {/* Display registration successfully */}
+                    
+                     {/* Display registration successfully */}
                     {success && <p className="form-success">{success}</p>}
 
                 </form>

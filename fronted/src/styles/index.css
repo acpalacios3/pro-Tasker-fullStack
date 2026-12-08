@@ -163,16 +163,6 @@ button {
     }
 }
 
-
-/* ======================== */
-/* User */
-/* ======================= */
-
-#logout {
-    cursor: pointer;
-    color: blue;
-    text-decoration: underline;
-}
 /* ==================== */
  /* REGISTER PAGE  */
 /* ==================== */
@@ -265,6 +255,57 @@ button {
     margin: 0;
 }
 
+/* ================= */
+ /* LOGIN PAGE  */
+ /* ================ */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-button {
+    padding: 12px;
+    background-color: #6d5ce8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.login-button:hover {
+    background-color: #5545c7;
+}
 
 /* =========================== */
 /* Project Form */
