@@ -22,17 +22,21 @@ export const createProject = async (req, res) => {
         });
     }
 };
-
-// Get all projects belonging to the logged-in user
+ 
+// Get all projects belonging to the logged-in user or shared with them
 export const getProjectsall = async (req, res) => {
     try {
-        // Find projects owned by the authenticated user
+        // Find projects owned by the user or where they are a collaborator
         const projects = await Project.find({
-            owner: req.user._id
+            $or: [
+                { owner: req.user._id },
+                { collaborators: req.user._id }
+            ]
+
         }).populate("owner collaborators");  //use populate() to retrieve the names of the owner and collaborators instead of receiving only the user IDs; Mongoose also fetches their data from the User model
 
-    //   console.log("GET PROJECTS - IDs:", projects.map(project => project._id.toString()));
-    
+        //   console.log("GET PROJECTS - IDs:", projects.map(project => project._id.toString()));
+
         return res.status(200).json(projects);
 
     } catch (err) {
@@ -60,10 +64,20 @@ export const getProject = async (req, res) => {
             return res.status(404).json({ message: 'No Project found with this id!' });
 
         }
-        // check if the logged-in user owns the project        
-        if (project.owner.toString() !== req.user._id.toString()) {
-            return res.status(403).json({ message: 'User is not authorized to access this Project.' });
+
+        // Check if the logged-in user is the owner or a collaborator
+        const isOwner = project.owner.toString() === req.user._id.toString();
+
+        const isCollaborator = project.collaborators.some(
+            (collaborator) => collaborator.toString() === req.user._id.toString()
+        );
+
+        if (!isOwner && !isCollaborator) {
+            return res.status(403).json({
+                message: 'User is not authorized to access this Project.'
+            });
         }
+
 
         return res.status(200).json(project);
 
@@ -78,10 +92,10 @@ export const getProject = async (req, res) => {
 // PUT /api/project/:id - Update a project
 export const updateProject = async (req, res) => {
     try {
-        
+
         const project = await Project.findById(req.params.id)
 
-       //check if project exists
+        //check if project exists
         if (!project) {
             return res.status(404).json({ message: 'No Project found with this id!' });
         }
@@ -124,7 +138,7 @@ export const deleteProject = async (req, res) => {
 
         //find the project by its Id 
         const project = await Project.findById(req.params.id);
-        
+
         //check if project exists
         if (!project) {
             return res.status(404).json({ message: 'No project found with this id!' });
@@ -138,18 +152,18 @@ export const deleteProject = async (req, res) => {
         }
 
         // Delete all tasks associated with this project
-        await Task.deleteMany({ project: project._id });    
+        await Task.deleteMany({ project: project._id });
 
         // If the user is the owner, delete the project
         await Project.findByIdAndDelete(req.params.id);
 
-        return res.status(200).json({ 
-            message: 'Project deleted!' 
+        return res.status(200).json({
+            message: 'Project deleted!'
         });
 
     } catch (error) {
         console.error(error);
-       return res.status(500).json({
+        return res.status(500).json({
             message: "Error deleting project"
         });
     }

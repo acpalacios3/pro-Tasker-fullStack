@@ -395,19 +395,8 @@ Frontend (React + Vite)
     - App.jsx: groups private routes (/dashboard and /projects/:projectId/tasks) inside ProtectedRoute.
     - Outlet: renders the requested private page when the user is authenticated.
 
-
-* Styles Project:
-
-   - NavBar	Navigation and layout (logo)
-   - HomePage	Welcome page (image)
-   - Register	Registration form
-   - Login	Login form
-   - DashboardProject	Projects and project creation
-   - ProjectTasks	Tasks and potential collaborators
-   - Responsive Design
-
-* Manage Project Collaborators: (in progress)
-    - Create Collaborators by email: (ok)
+* Manage Project Collaborators: (ok)
+    - Create Collaborators by email: 
         - Backend:
             - addCollaborator() (projectController.js): validates and adds registered users to a project.
             - POST /api/projects/:id/collaborators: protected route using authMiddleware.
@@ -416,6 +405,28 @@ Frontend (React + Vite)
             - handleAddCollaborator() (DashboardProject.jsx): handles the request and refreshes the project list.
             - ProjectList.jsx and Project.jsx: provide the email form, button, and success/error messages.
             - index.css: styles the collaborator form and messages.
+
+     - As a collaborator, I can view and update tasks within a project I’ve been invited to.
+       - Backend:
+            - getTask(), updateTask() -  (taskController.js) : Allows the project owner and authorized collaborators to retrieve or update project tasks.
+            - createTask(), deleteTask()-(taskController.js): Validates project access before allowing task creation or task deletion.
+        - Frontend:
+            - Project.jsx: Integrated AuthContext to identify the authenticated user and distinguish project owners from collaborators.
+            - ProjectList.jsx: Prepared project listing to support projects owned by the user and projects shared with them.
+            - ProjectTasks.jsx: Updated task access logic to support both project owners and invited collaborators.
+            - Task.jsx: Adjusted task actions to allow collaborators to edit tasks while restricting task deletion to project owners.
+            - TaskList.jsx: Maintained task rendering while passing edit and delete actions according to user permissions.
+
+
+* Styles Project: (ok)
+
+   - NavBar	Navigation and layout (logo)
+   - HomePage	Welcome page (image)
+   - Register	Registration form
+   - Login	Login form
+   - DashboardProject	Projects and project creation
+   - ProjectTasks	Tasks and potential collaborators
+   - Responsive Design
 
 * Deployment:
     - deployed backend web service on Render.

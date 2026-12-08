@@ -61,8 +61,14 @@ export const getProjectTasks = async (req, res) => {
             });
         }
 
-        // Check if the logged-in user owns the project
-        if (project.owner.toString() !== req.user._id.toString()) {
+        // Check if the logged-in user is the owner or a collaborator
+        const isOwner = project.owner.toString() === req.user._id.toString();
+
+        const isCollaborator = project.collaborators.some(
+            (collaborator) => collaborator.toString() === req.user._id.toString()
+        );
+
+        if (!isOwner && !isCollaborator) {
             return res.status(403).json({
                 message: "User is not authorized to access this Project."
             });
@@ -99,8 +105,14 @@ export const getTask = async (req, res) => {
             });
         }
 
-        // Check if the logged-in user owns the project
-        if (project.owner.toString() !== req.user._id.toString()) {
+        // Check if the logged-in user is the owner or a collaborator
+        const isOwner = project.owner.toString() === req.user._id.toString();
+
+        const isCollaborator = project.collaborators.some(
+            (collaborator) => collaborator.toString() === req.user._id.toString()
+        );
+
+        if (!isOwner && !isCollaborator) {
             return res.status(403).json({
                 message: "User is not authorized to access this Project."
             });
@@ -144,8 +156,14 @@ export const updateTask = async (req, res) => {
             });
         }
 
-        // Check if the logged-in user owns the project
-        if (project.owner.toString() !== req.user._id.toString()) {
+        // Check if the logged-in user is the owner or a collaborator
+        const isOwner = project.owner.toString() === req.user._id.toString();
+
+        const isCollaborator = project.collaborators.some(
+            (collaborator) => collaborator.toString() === req.user._id.toString()
+        );
+
+        if (!isOwner && !isCollaborator) {
             return res.status(403).json({
                 message: "User is not authorized to update this Task."
             });

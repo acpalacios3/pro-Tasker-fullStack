@@ -12,7 +12,7 @@ export default function ProjectTasks() {
     const { projectId } = useParams();
 
     // access the authentication context
-    const { token } = useContext(AuthContext);
+    const { token, user } = useContext(AuthContext);
 
     // store success and error messages
     const [success, setSuccess] = useState("");
@@ -23,6 +23,12 @@ export default function ProjectTasks() {
 
     // store the selected project received from the backend
     const [project, setProject] = useState(null);
+
+
+    // Check if the logged-in user is the project owner
+    const ownerId = project?.owner?._id || project?.owner;
+
+    const isOwner = ownerId?.toString() === user?._id?.toString();
 
     // store search text and selected status filter
     const [searchTerm, setSearchTerm] = useState("");
@@ -155,7 +161,7 @@ export default function ProjectTasks() {
 
     return (
         <div className="project-tasks-container">
-            
+
             <h1 className="project-tasks-title">
                 {project?.name || "Project Tasks"}
             </h1>
@@ -166,11 +172,12 @@ export default function ProjectTasks() {
             {/* Task creation form */}
             {/* <TaskForm onSubmit={handleAddTask} /> */}
 
-
-            <TaskForm
-                onSubmit={handleTaskSubmit}
-                taskToEdit={selectedTask}
-            />
+            {(isOwner || selectedTask) && (
+                <TaskForm
+                    onSubmit={handleTaskSubmit}
+                    taskToEdit={selectedTask}
+                />
+            )}
 
             {/* Search and filter tasks */}
             <div className="task-filters">
@@ -202,6 +209,7 @@ export default function ProjectTasks() {
                 tasks={filteredTasks}
                 onEdit={handleEditTask}
                 onDelete={handleDeleteTask}
+                isOwner={isOwner}
             />
 
         </div>

@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useContext} from "react";
 import { useNavigate } from "react-router";
+import { AuthContext } from "../../context/AuthContext";
 
 export default function Project({ project, onEdit, onDelete, onAddCollaborator }) {
 
     // navigate to project yasks
     const navigate = useNavigate();
+
+    // Get the logged-in user
+    const { user } = useContext(AuthContext);
+
+    // Check if the logged-in user is the project owner
+    const isOwner = project.owner?._id === user?._id;
 
     // Store collaborator email
     const [collaboratorEmail, setCollaboratorEmail] = useState("");
@@ -59,6 +66,7 @@ export default function Project({ project, onEdit, onDelete, onAddCollaborator }
             </div>
 
             {/* Add a collaborator */}
+            {isOwner && (
             <form onSubmit={handleAddCollaborator} className="collaborator-form">
                 <input
                     type="email"
@@ -66,14 +74,15 @@ export default function Project({ project, onEdit, onDelete, onAddCollaborator }
                     value={collaboratorEmail}
                     onChange={(event) => setCollaboratorEmail(event.target.value)}
                     required
-                />
+                    />
 
-                <button type="submit">Add Collaborator</button>
-            </form>
+                    <button type="submit">Add Collaborator</button>
+                </form>
+            )}
 
 
             {/* Display collaborator success or error message */}
-            {collaboratorMessage && (
+            {isOwner && collaboratorMessage && (
                 <p className={collaboratorError ? "collaborator-error" : "collaborator-success"}>
                     {collaboratorMessage}
                 </p>
@@ -85,18 +94,20 @@ export default function Project({ project, onEdit, onDelete, onAddCollaborator }
 
             {/* Project action buttons */}
             <div className="project-actions">
+                {/* Owner actions */}
+                {isOwner && (
+                    <>
+                        <button onClick={() => onEdit(project)}>
+                            Edit
+                        </button>
 
-                {/* Edit project */}
-                <button onClick={() => onEdit(project)}>
-                    Edit
-                </button>
+                        <button onClick={() => onDelete(project._id)}>
+                            Delete
+                        </button>
+                    </>
+                )}
 
-                {/* Delete project */}
-                <button onClick={() => onDelete(project._id)}>
-                    Delete
-                </button>
-
-                {/* Navigate to project tasks */}
+                {/* Both owner and collaborator can view tasks */}
                 <button onClick={handleTask}>
                     View Tasks
                 </button>

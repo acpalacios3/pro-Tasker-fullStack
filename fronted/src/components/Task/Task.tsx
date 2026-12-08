@@ -1,4 +1,4 @@
-export default function Task({ task, onEdit, onDelete }) {
+export default function Task({ task, onEdit, onDelete, isOwner}) {
 
     return (
         <div className="task-card">
@@ -24,9 +24,11 @@ export default function Task({ task, onEdit, onDelete }) {
                     </button>
 
                     {/* Delete task */}
+                    {isOwner && (
                     <button onClick={() => onDelete(task._id)}>
                         Delete
                     </button>
+                    )}
 
                 </div>
 
