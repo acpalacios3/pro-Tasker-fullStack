@@ -2,6 +2,7 @@ import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { createTask, getTasks, updateTask, deleteTask } from "../services/taskService";
+import { getProjectById } from "../services/projectService";
 import TaskForm from "../components/Task/TaskForm";
 import TaskList from "../components/Task/TaskList";
 
@@ -20,14 +21,38 @@ export default function ProjectTasks() {
     // store tasks received from the backend
     const [tasks, setTasks] = useState([]);
 
+    // store the selected project received from the backend
+    const [project, setProject] = useState(null);
+
+    // store search text and selected status filter
+    const [searchTerm, setSearchTerm] = useState("");
+    const [statusFilter, setStatusFilter] = useState("All");
+
     // store the task selected for editing
     const [selectedTask, setSelectedTask] = useState(null);
+
+    // Filter tasks by title and status
+    const filteredTasks = tasks.filter((task) => {
+        const matchesSearch = task.title
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase());
+
+        const matchesStatus =
+            statusFilter === "All" || task.status === statusFilter;
+
+        return matchesSearch && matchesStatus;
+    });
+
 
     // get all tasks belonging to the selected project
     useEffect(() => {
 
         const loadTasks = async () => {
             try {
+
+                const projectData = await getProjectById(projectId, token);
+                setProject(projectData);
+
                 const data = await getTasks(projectId, token);
                 setTasks(data);
 
@@ -130,19 +155,50 @@ export default function ProjectTasks() {
 
     return (
         <div>
-            <h1>Project Tasks</h1>
+            <h1 className="project-tasks-title">
+                {project?.name || "Project Tasks"}
+            </h1>
 
             {success && <p>{success}</p>}
             {error && <p>{error}</p>}
 
             {/* Task creation form */}
             {/* <TaskForm onSubmit={handleAddTask} /> */}
+
+
             <TaskForm
                 onSubmit={handleTaskSubmit}
                 taskToEdit={selectedTask}
             />
+
+            {/* Search and filter tasks */}
+            <div className="task-filters">
+
+                {/* Search tasks by title */}
+                <input
+                    type="text"
+                    placeholder="Search tasks by title..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+
+                {/* Filter tasks by status */}
+                <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
+                >
+                    <option value="All">All Statuses</option>
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Done">Done</option>
+                </select>
+
+            </div>
+
             {/* Display task list */}
-            <TaskList tasks={tasks}
+            <TaskList
+                // tasks={tasks}
+                tasks={filteredTasks}
                 onEdit={handleEditTask}
                 onDelete={handleDeleteTask}
             />

@@ -47,6 +47,25 @@ export const getProjects = async (token) => {
     return data;
 };
 
+// Get a project by ID
+export const getProjectById = async (id, token) => {
+
+    const response = await fetch(`${BASE_URL}/api/projects/${id}`, {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Error getting project");
+    }
+
+    return data;
+};
+
 
 
 
