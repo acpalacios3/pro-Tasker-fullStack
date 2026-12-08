@@ -5,8 +5,11 @@ import { createTask, getTasks, updateTask, deleteTask } from "../services/taskSe
 import { getProjectById } from "../services/projectService";
 import TaskForm from "../components/Task/TaskForm";
 import TaskList from "../components/Task/TaskList";
+import { useNavigate } from "react-router-dom";
 
 export default function ProjectTasks() {
+
+    const navigate = useNavigate();
 
     // get the project ID from the URL
     const { projectId } = useParams();
@@ -161,10 +164,17 @@ export default function ProjectTasks() {
 
     return (
         <div className="project-tasks-container">
+            {/* Back to Projects */}
+            <button 
+                className="back-to-projects"
+                onClick={() => navigate("/dashboard")}>
+                ← Back to Projects
+            </button>
 
             <h1 className="project-tasks-title">
                 {project?.name || "Project Tasks"}
             </h1>
+            
 
             {success && <p>{success}</p>}
             {error && <p>{error}</p>}

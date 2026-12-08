@@ -1,10 +1,10 @@
-## PROJECT - Full-Stack MERN Application
+#PROJECT - Full-Stack MERN Application
 
-### Overview
+## Overview
 
 Development of the "Pro-Tasker" product. The objective is to create a project management tool. The application must utilize the MERN stack, incorporating a secure, feature-rich backend API, a dynamic and responsive React frontend, and an efficient deployment workflow.
 
-### Planning:
+## Planning:
 
 
 1. Backend
@@ -14,6 +14,15 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
 4. Deploying Backend and Frontend with Render
 5. Final test
 
+| Feature | Description | 
+|---------|-------------|
+| Register | User registration | 
+| Login | User authentication | 
+| Projects | Project management | 
+| Tasks | Task management | 
+| Collaborators | Invite collaborators | 
+
+
 ******************************************************************
 ## 1. BACKEND
 ******************************************************************
@@ -22,7 +31,8 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
 
 1. Backend (Node.js + Express) - Database (MongoDB Atlas + Mongoose)
 
-### Structure:(ok)
+#### Structure:[x]
+```
 
 * config /connection.js
 * controllers:
@@ -52,8 +62,9 @@ Development of the "Pro-Tasker" product. The objective is to create a project ma
     - CLIENT_ORIGIN = Add our frontend origin url
 
 - create .gitgnore file (add the directories or files that should be ignored so they are not uploaded to the GitHub repository)
+```
 
-### Configuration (ok)
+#### Configuration [x]
 * Installation:
 - npm init -y
 - Change type in package.json to "module"
@@ -72,7 +83,7 @@ http://localhost:3001
 
 ### Backend Development Plan
 
-### Data Models (ok)
+#### Data Models [x]
 
 * User:
     - username
@@ -95,7 +106,7 @@ http://localhost:3001
     - createdBy
     - createdAt (date)
 
-### Authentication and Authorization (ok)
+#### Authentication and Authorization [x]
 
 - User registration.
 - Password hashing with bcrypt.
@@ -111,7 +122,7 @@ http://localhost:3001
 
 ### CRUD 
 
-### Projects:
+#### Projects: [x]
 
 * POST /api/projects  (ok)
     - Create a new project. The owner’s ID must be taken from the req.user object (provided by the auth middleware)
@@ -129,7 +140,7 @@ http://localhost:3001
 * DELETE /api/projects/:id(ok)
     - Delete a project. Also protected by an ownership check.
 
-### Tasks:
+#### Tasks: [x]
 
 * POST /api/projects/:projectId/tasks(ok)
     - Create a new task for a specific project. Before creating the task, you must verify that the logged-in user owns the project specified by :projectId.
@@ -146,7 +157,7 @@ http://localhost:3001
 * DELETE /api/tasks/:id (ok)
     - Delete a task
 
-### Testing (ok)
+### Testing [x]
 
 - API endpoints can be tested using Postman.
 - Testing screens are located in the 'images-tester-postman' folder.
@@ -159,7 +170,7 @@ http://localhost:3001
 
 Frontend (React + Vite)
 
-## Structure: (ok)
+#### Structure: [x]
 
 ```
 * src/
@@ -187,7 +198,7 @@ Frontend (React + Vite)
 * main.jsx
 
 
-## Configuration (ok)
+#### Configuration [x]
 * Installation:
 * npm create vite@latest (ok)
     - react-app
@@ -211,7 +222,7 @@ Frontend (React + Vite)
 
 - Dependencies can be found in the `package.json` file.
 
-### Frontend Development Plan
+### Frontend Development [x]
 
 * implement navigation between pages and create basic code in pages (ok)
 * Configure (App.jsx) and tester the routes for pages (ok)
@@ -239,14 +250,14 @@ Frontend (React + Vite)
 
 * Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install: npm install cors, import cors from "cors";) (ok)
  
-* Registration:
+#### Registration: [x]
 
    - create HTML code for form (ok)
    - Field validation
    - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser. (ok)
    - Verify functionality for register with Page http://localhost:5173/register  (ok)
 
-* Login: (ok)
+#### Login: [x]
 
    - create HTML code for form 
    - Field validation
@@ -258,15 +269,15 @@ Frontend (React + Vite)
    - send off our form data to our login route (in our backend) using service "../services/authService" function loginUser.
    - Verify functionality for login with Page  http://localhost:5173/login (ok)
 
-* logout: (ok)
+#### logout: [x]
     - handle user logout which is found in the AuthContext context
 
-* NavBar (ok)
+#### NavBar [x]
     - Use useContext to access data and functions from the context.
     - Implement calls to Login, Logout, Dashboard ,and Register based on the authentication status.   
     - call the NavBar component from App.jsx
 
-* PROJECTS (Implement frontend functionality for project creation, retrieval, updating, deletion, and filtering.)
+#### Projects (Implement frontend functionality for project creation, retrieval, updating, deletion, and filtering.) [x]
 
     - ProjectForm.jsx	        Inputs for creating and editing projects.
     - Project.jsx	            Display an individual project.
@@ -274,14 +285,14 @@ Frontend (React + Vite)
     - DashboardProject.jsx	Organize and display the form and the list.
     - projectService.js	    Communicate with the backend.   services/projectService
 
-* Create Project: (ok)
+##### Create Project: [x]
 
     - ProjectForm.jsx	        Inputs for creating and editing projects.
     - projectService.js	    Communicate with the backend. (fetch API POST in services/projectService function createProject)
     - DashboardProject.jsx    Projects are created: data is received from the form, sent to the backend, and success or error messages are displayed to the user.
     - App.jsx (<Route path="/dashboard" element={<DashboardProject />} />) The /dashboard route is defined, and it displays the DashboardProject component when the user accesses the URL.
 
-* Retrieve Projects (ok)
+##### Retrieve Projects [x]
 
     - projectService.js (src/services/projectService.js):
         - getProjects(): sends a GET request to the backend to fetch all projects (/api/projects, method: "GET").
@@ -297,7 +308,7 @@ Frontend (React + Vite)
         - Displays the data for each project.
         - Renders the Edit and Delete buttons.
 
-* Update Project: (ok)
+##### Update Project: [x]
     
     - updateProject(): sends a PUT request to the backend to update an existing project (/api/projects/:id endpoint).
 
@@ -311,7 +322,7 @@ Frontend (React + Vite)
         - getProjects(): fetches the updated project list from the backend.
         
 
- * Delete Project (ok)
+##### Delete Project [x]
 
     - projectService.js:
     - deleteProject(): sends a DELETE request to the backend to remove an existing project (/api/projects/:id endpoint).
@@ -328,9 +339,9 @@ Frontend (React + Vite)
         - getProjects(): fetches the updated project list from the backend.
         - Displays a success or error message after the operation.
   
-* Implement Task from frontend: 
+#### Implement Task from frontend: 
 
-* Create Task: http://localhost:5173/:projectId/tasks (ok)  
+##### Create Task: http://localhost:5173/:projectId/tasks [x] 
     - taskService.js (src/services/taskService.js):
         - createTask(): sends a POST request to the backend to create a task inside a specific project (/api/projects/:projectId/tasks endpoint).
 
@@ -344,8 +355,7 @@ Frontend (React + Vite)
         - handleAddTask(): receives the form data and calls createTask() to send the new task to the backend.
         - Displays success or error messages after the operation.
 
-
-* Retrieve Projects (ok)
+##### Retrieve Projects [x]
     - taskService.js: getTasks() sends a GET request to the backend to retrieve tasks belonging to a project.
     - TaskList.jsx: iterates through the tasks array using map() and renders each Task component.
     - Task.jsx: displays task information (title, description, status, and due date).
@@ -353,7 +363,7 @@ Frontend (React + Vite)
     - App.css: adds basic styling to organize each task.
 
 
-* Update Project:  (ok)	
+##### Update Project:  [x]
     - updateTask(): sends a PUT request to the backend to update an existing task (/api/projects/:projectId/tasks/:taskId endpoint).
 
     - TaskForm.jsx:
@@ -370,14 +380,14 @@ Frontend (React + Vite)
         - updateTask(): calls the service to update the task in the backend.
         - getTasks(): fetches the updated task list from the backend.
 
-* Delete Project: (ok)
+##### Delete Project: [x]
     - ( /projects/:projectId/tasks/:taskId endpoint)
     - deleteTask(): sends a DELETE request to the backend to remove an existing task.
     - handleDeleteTask(): handles the deletion from ProjectTasks.jsx and updates the task list.
     - TaskList.jsx: calls onDelete(task._id) to pass the task ID to the parent component.
     - ProjectTasks.jsx: receives the task ID and executes the deletion through deleteTask().
 
-* Verify User Session: (ok)
+#### Verify User Session: [x]
 
     - Backend:
         - authMiddleware(): verifies the JWT token, checking its validity and expiration.
@@ -390,12 +400,12 @@ Frontend (React + Vite)
         - loading: tracks whether the session verification is in progress.
 
 
-* Protected Routes: (ok)
+#### Protected Routes: [x]
     - Frontend: ProtectedRoute.jsx: checks the user's authentication status through AuthContext and redirects unauthenticated users to /login.     
     - App.jsx: groups private routes (/dashboard and /projects/:projectId/tasks) inside ProtectedRoute.
     - Outlet: renders the requested private page when the user is authenticated.
 
-* Manage Project Collaborators: (ok)
+#### Manage Project Collaborators: [x]
     - Create Collaborators by email: 
         - Backend:
             - addCollaborator() (projectController.js): validates and adds registered users to a project.
@@ -418,7 +428,7 @@ Frontend (React + Vite)
             - TaskList.jsx: Maintained task rendering while passing edit and delete actions according to user permissions.
 
 
-* Styles Project: (ok)
+#### Styles Project: Styles CSS [x]
 
    - NavBar	Navigation and layout (logo)
    - HomePage	Welcome page (image)
@@ -428,6 +438,6 @@ Frontend (React + Vite)
    - ProjectTasks	Tasks and potential collaborators
    - Responsive Design
 
-* Deployment:
+#### Deployment:
     - deployed backend web service on Render.
     - deployed frontend static site on Render.

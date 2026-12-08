@@ -762,6 +762,23 @@ button {
     }
 }
 
+/* Back to Projects button */
+.back-to-projects {
+    background-color: transparent;
+    border: none;
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 15px;
+}
+
+.back-to-projects:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
 /* COLLABORATOR FORM */
 
 .collaborator-form {
