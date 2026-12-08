@@ -154,7 +154,8 @@ export default function ProjectTasks() {
 
 
     return (
-        <div>
+        <div className="project-tasks-container">
+            
             <h1 className="project-tasks-title">
                 {project?.name || "Project Tasks"}
             </h1>

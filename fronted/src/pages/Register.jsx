@@ -37,7 +37,7 @@ export default function Register() {
         });
 
         // Display success message
-        setSuccess("Account created successfully! Please log in.");
+        setSuccess("Account created successfully! You can now log in using your new account.");
 
         } catch (error) {
             console.error(error.message);

@@ -1,6 +1,7 @@
 import { json } from "express";
 import Project from "../models/Project.js";
 import User from "../models/User.js";
+import Task from "../models/Task.js";
 
 
 // POST /api/projects - Create a new Project
@@ -135,6 +136,9 @@ export const deleteProject = async (req, res) => {
                 message: 'User is not authorized to delete this Project'
             });
         }
+
+        // Delete all tasks associated with this project
+        await Task.deleteMany({ project: project._id });    
 
         // If the user is the owner, delete the project
         await Project.findByIdAndDelete(req.params.id);

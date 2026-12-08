@@ -308,6 +308,22 @@ button {
 }
 
 /* ======================== */
+/* DASHBOARD CONTAINER */
+/* ======================== */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.dashboard-title {
+    color: #334155;
+    font-size: 30px;
+    margin: 0 0 25px;
+}
+
+/* ======================== */
 /* PROJECT DASHBOARD */
 /* ======================= */
 
@@ -424,7 +440,15 @@ button {
     background-color: #5545c7;
 }
 
+/* ======================== */
+/* PROJECT TASKS CONTAINER */
+/* ======================== */
 
+.project-tasks-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
 /* ======================== */
 /* TASK CARDS */
 /* ======================== */

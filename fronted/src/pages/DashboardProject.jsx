@@ -3,6 +3,7 @@ import { AuthContext } from "../context/AuthContext";
 import { createProject, getProjects, updateProject, deleteProject, addCollaborator } from "../services/projectService";
 import ProjectForm from "../components/Project/ProjectForm";
 import ProjectList from "../components/Project/ProjectList";
+import { getTasks } from "../services/taskService";
 
 
 export default function DashboardProject() {
@@ -12,14 +13,14 @@ export default function DashboardProject() {
 
     // store error and sucess messages
     const [error, setError] = useState("");
-    const [success, setSuccess] = useState(""); 
+    const [success, setSuccess] = useState("");
 
     // (GET )state for storing projects received from the backend
     const [projects, setProjects] = useState([]);
 
     // (PUT) store the project selected for editing
     const [selectedProject, setSelectedProject] = useState(null);
-    
+
     // (POST, PUT) handle project creation and update 
     const handleProjectSubmit = async (formData, projectToEdit) => {
         try {
@@ -51,14 +52,14 @@ export default function DashboardProject() {
 
             // clear the selected project
             setSelectedProject(null);
-         
+
         } catch (err) {
             setError(err.message);
         }
     };
 
 
-// (PUT) select a project to edit
+    // (PUT) select a project to edit
     const handleEditProject = (project) => {
         setSelectedProject(project); //select the project
 
@@ -70,111 +71,127 @@ export default function DashboardProject() {
     // get projects from the backend
     useEffect(() => {
 
-    const loadProjects = async () => {
+        const loadProjects = async () => {
+            try {
+                const data = await getProjects(token);
+                // Sort projects from newest to oldest
+                const sortedProjects = [...data].sort(
+                    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+                );
+
+                setProjects(sortedProjects);
+                console.log("Projects:", data);
+
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        if (token) {
+            loadProjects();
+        }
+
+    }, [token]);
+
+
+    // Handle project deletion
+    const handleDeleteProject = async (id) => {
+
         try {
+            setError("");
+            setSuccess("");
+
+            // Get all tasks
+            const tasks = await getTasks(id, token);
+
+            // Count tasks associated with this project
+            const projectTasks = tasks.filter(
+                (task) => task.project === id || task.project?._id === id
+            );
+
+            const taskCount = tasks.length;
+
+            // Ask for confirmation before deleting
+            const confirmMessage = taskCount > 0
+                ? `Are you sure you want to delete this project?
+
+                This project contains ${taskCount} task(s).
+                All associated tasks will also be deleted.`
+                : "Are you sure you want to delete this project?";
+
+            const confirmDelete = window.confirm(confirmMessage);
+
+            // Stop if the user cancels
+            if (!confirmDelete) {
+                return;
+            }
+
+            // Delete the project from the backend
+            await deleteProject(id, token);
+
+            // Refresh the project list
             const data = await getProjects(token);
+
             // Sort projects from newest to oldest
             const sortedProjects = [...data].sort(
                 (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
             );
 
             setProjects(sortedProjects);
-            console.log("Projects:", data);
+
+            setSuccess("Project deleted successfully!");
 
         } catch (err) {
             setError(err.message);
         }
     };
 
-    if (token) {
-        loadProjects();
-    }
 
-    }, [token]);
+    // Handle adding a collaborator to a project
+    const handleAddCollaborator = async (projectId, email) => {
+        try {
+            setError("");
+            setSuccess("");
 
+            await addCollaborator(projectId, email, token);
 
-// Handle project deletion
-const handleDeleteProject = async (id) => {
+            // Refresh the project list
+            const data = await getProjects(token);
 
-    // ask for confirmation before deleting
-    const confirmDelete = window.confirm(
-        "Are you sure you want to delete this project?"
-    );
-
-    // stop if the user cancels
-    if (!confirmDelete) {
-        return;
-    }
-
-    try {
-        setError("");
-        setSuccess("");
-
-        // Delete the project from the backend
-        await deleteProject(id, token);
-
-        // Refresh the project list
-        const data = await getProjects(token);
-        // Sort projects from newest to oldest
+            // Sort projects from newest to oldest
             const sortedProjects = [...data].sort(
                 (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
             );
 
             setProjects(sortedProjects);
+            setSuccess("Collaborator added successfully!");
 
-        setSuccess("Project deleted successfully!");
+            return { success: true };
 
-    } catch (err) {
-        setError(err.message);
-    }
-};
-
-
-// Handle adding a collaborator to a project
-const handleAddCollaborator = async (projectId, email) => {
-    try {
-        setError("");
-        setSuccess("");
-
-        await addCollaborator(projectId, email, token);
-
-        // Refresh the project list
-        const data = await getProjects(token);
-
-        // Sort projects from newest to oldest
-        const sortedProjects = [...data].sort(
-            (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-        );
-
-        setProjects(sortedProjects);
-        setSuccess("Collaborator added successfully!");
-
-        return { success: true };
-
-    } catch (err) {
-        return {
-            success: false,
-            message: err.message
-        };
-    }
-};
+        } catch (err) {
+            return {
+                success: false,
+                message: err.message
+            };
+        }
+    };
 
 
     return (
-        <div>
+        <div className="dashboard-container">
             <h1>My Projects</h1>
             {success && <p>{success}</p>}
             {error && <p>{error}</p>}
 
             {/* Project form */}
             {/* <ProjectForm onSubmit={handleAddProject}  */}
-            <ProjectForm 
-                        onSubmit={handleProjectSubmit} 
-                        
-                        // (PUT) submit the project via the form for edit
-                        //selectedProject: is the state of the selected project.
-                        // projectToEdit: is the prop that indicates that this project will be used for editing.
-                        projectToEdit ={selectedProject} 
+            <ProjectForm
+                onSubmit={handleProjectSubmit}
+
+                // (PUT) submit the project via the form for edit
+                //selectedProject: is the state of the selected project.
+                // projectToEdit: is the prop that indicates that this project will be used for editing.
+                projectToEdit={selectedProject}
             />
 
             {/* Display project list */}
