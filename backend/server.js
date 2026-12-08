@@ -8,24 +8,18 @@ import taskRoutes from "./routes/taskRoutes.js"
 import cors from "cors";
 
 const app = express();
-
-// allow requests from the frontend
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://pro-tasker-fullstack-1-z86b.onrender.com"
-];
-
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  }
-}));
-
 const PORT = process.env.PORT || 3001;
+
+// setup cors options with origins
+let allowedOrigins = {
+  origin: [
+  "http://localhost:5173",
+   process.env.CLIENT_ORIGIN
+]
+}
+
+// configure cors as a middleware
+app.use(cors(allowedOrigins));
 
 app.use(express.json());
 
