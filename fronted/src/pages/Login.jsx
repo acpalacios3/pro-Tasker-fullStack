@@ -5,6 +5,8 @@ import { AuthContext } from "../context/AuthContext";
 
 export default function Login({ setUser }) {
 
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     // use useContext to access data and functions from the context
     const { login } = useContext(AuthContext);
 
@@ -49,6 +51,8 @@ export default function Login({ setUser }) {
         // Validate email
         if (!form.email.trim()) {
             newErrors.email = "Email is required.";
+        } else if (!emailValid.test(form.email)) {
+            newErrors.email = "Please enter a valid email address.";
         }
 
         // Validate password

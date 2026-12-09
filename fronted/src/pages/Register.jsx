@@ -3,6 +3,8 @@ import { registerUser } from "../services/authService";
 
 export default function Register() {
 
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     const [errors, setErrors] = useState({
         username: "",
         email: "",
@@ -53,8 +55,11 @@ export default function Register() {
         }
 
         // Validate email
+
         if (!form.email.trim()) {
             newErrors.email = "Email is required.";
+        } else if (!emailValid.test(form.email)) {
+            newErrors.email = "Please enter a valid email address.";
         }
 
         // Validate password
