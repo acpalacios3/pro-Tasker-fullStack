@@ -175,11 +175,21 @@ Frontend (React + Vite)
 ```
 * src/
         * componenets:
+            
+            - Project:
+                - Project.tsx
+                - ProjectForm.tsx
+                - ProjectList.tsx
+
+            - Task:
+                - Task.tsx
+                - TaskForm.tsx
+                - TaskList.tsx
             - NavBar
-            - Project
-            - Task
+            - ProtectedRoutes.jsx
+            - Spinner.jsx
+
         * context/AuthContext
-        * hooks
         * pages:
             - HomePage.jsx	       Pro-Tasker welcome page.
             - Register.jsx	       Registration form.
@@ -189,6 +199,9 @@ Frontend (React + Vite)
 
         * services:
             - authService.js (Use `authService.js` to make calls—or `fetch` requests—to the APIs.)
+            - services/projectService (communicate with the backend.)
+            - services/taskService.js (communicate with the backend.)
+
         * styles/ index.css
         * .env (VITE_BASE_URL=http://localhost:3001)
         * config.js  (export const BASE_URL = import.meta.env.VITE_BASE_URL)
@@ -345,10 +358,11 @@ Frontend (React + Vite)
         - deleteProject(): calls the service to delete the project from the backend.
         - getProjects(): fetches the updated project list from the backend.
         - Displays a success or error message after the operation.
+
   
 #### Implement Task from frontend: 
 
-##### Create Task: http://localhost:5173/:projectId/tasks [x] 
+##### Create Task:  [x] 
     - taskService.js (src/services/taskService.js):
         - createTask(): sends a POST request to the backend to create a task inside a specific project (/api/projects/:projectId/tasks endpoint).
 
@@ -394,6 +408,11 @@ Frontend (React + Vite)
     - TaskList.jsx: calls onDelete(task._id) to pass the task ID to the parent component.
     - ProjectTasks.jsx: receives the task ID and executes the deletion through deleteTask().
 
+##### Filter Tasks by title and status [x]
+    - ProjectTasks:
+        - Added search input to find tasks by title.
+        - Added status dropdown to filter tasks.
+
 #### Verify User Session: [x]
 
     - Backend:
@@ -414,19 +433,23 @@ Frontend (React + Vite)
 
 #### Manage Project Collaborators: [x]
     - Create Collaborators by email: 
+
         - Backend:
             - addCollaborator() (projectController.js): validates and adds registered users to a project.
             - POST /api/projects/:id/collaborators: protected route using authMiddleware.
+
         - Frontend:
             - addCollaborator() (projectService.js): sends the collaborator's email and JWT token to the backend.
             - handleAddCollaborator() (DashboardProject.jsx): handles the request and refreshes the project list.
             - ProjectList.jsx and Project.jsx: provide the email form, button, and success/error messages.
             - index.css: styles the collaborator form and messages.
 
-     - As a collaborator, I can view and update tasks within a project I’ve been invited to.
+    - As a collaborator, I can view and update tasks within a project I’ve been invited to.
+
        - Backend:
             - getTask(), updateTask() -  (taskController.js) : Allows the project owner and authorized collaborators to retrieve or update project tasks.
             - createTask(), deleteTask()-(taskController.js): Validates project access before allowing task creation or task deletion.
+            
         - Frontend:
             - Project.jsx: Integrated AuthContext to identify the authenticated user and distinguish project owners from collaborators.
             - ProjectList.jsx: Prepared project listing to support projects owned by the user and projects shared with them.
