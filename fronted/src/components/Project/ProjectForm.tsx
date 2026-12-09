@@ -2,6 +2,11 @@ import { useState, useEffect } from "react";
 
 export default function ProjectForm({ onSubmit, projectToEdit }) {
 
+    const [errors, setErrors] = useState({
+        name: "",
+        description: ""
+    });
+
     // Store form data
     const [formData, setFormData] = useState({
         name: "",
@@ -33,12 +38,43 @@ export default function ProjectForm({ onSubmit, projectToEdit }) {
             ...formData,
             [event.target.name]: event.target.value
         });
+
+        // Clear the error when the user starts typing
+        setErrors({
+            ...errors,
+            [event.target.name]: ""
+        });
     };
 
 
     // Handle form submission
     const handleSubmit = (event) => {
         event.preventDefault(); //prevents the browser from reloading the page
+
+        const newErrors = {
+            name: "",
+            description: ""
+        };
+
+        // Validate project name
+
+        if (!formData.name.trim()) {
+            newErrors.name = "Project name is required.";
+        }
+
+        // Validate project description
+
+        if (!formData.description.trim()) {
+            newErrors.description = "Project description is required.";
+        }
+
+        setErrors(newErrors);
+
+        if (Object.values(newErrors).some(error => error !== "")) {
+            return;
+        }
+
+
 
         //sends the form data and selected project to the parent component; in this case, the parent component of ProjectForm.jsx is DashboardProject.jsx
         // projectToEdit identifies the project to be update. If it is null, if it is null a new project is created.
@@ -56,7 +92,7 @@ export default function ProjectForm({ onSubmit, projectToEdit }) {
 
             <h2>{projectToEdit ? "Edit Project" : "Create Project"}</h2>
 
-            <form className="project-form" onSubmit={handleSubmit}>
+            <form className="project-form" onSubmit={handleSubmit} noValidate>
 
                 <div className="form-group">
                     <label htmlFor="project-name">Project Name</label>
@@ -68,7 +104,11 @@ export default function ProjectForm({ onSubmit, projectToEdit }) {
                         onChange={handleChange}
                         placeholder="Enter project name"
                         required
+
                     />
+                    {errors.name && (
+                        <p className="error-message">{errors.name}</p>
+                    )}
                 </div>
 
                 <div className="form-group">
@@ -79,8 +119,13 @@ export default function ProjectForm({ onSubmit, projectToEdit }) {
                         value={formData.description}
                         onChange={handleChange}
                         placeholder="Enter project description"
-                        rows="4"
+                        rows={4}
+                        required
+
                     />
+                    {errors.description && (
+                        <p className="error-message">{errors.description}</p>
+                    )}
                 </div>
 
                 {/* Submit button for creating or updating a project */}

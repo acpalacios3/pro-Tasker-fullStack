@@ -848,36 +848,44 @@ button {
     }
 }
 
-
 /* Spinner */
 .spinner-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 50px auto;
+    margin: 60px auto;
     gap: 15px;
 }
 
 .spinner {
-    width: 40px;
-    height: 40px;
-    border: 5px solid #ddd;
-    border-top: 5px solid #FF6A00;
+    width: 65px;
+    height: 65px;
+    border: 7px solid #d6d6d6;
+    border-top: 7px solid #6c3bbd;
+    border-right: 7px solid #6c3bbd;
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: spin 0.7s linear infinite;
 }
 
 .spinner-container p {
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 600;
+    color: #6c3bbd;
 }
 
 @keyframes spin {
-    0% {
+    from {
         transform: rotate(0deg);
     }
-
-    100% {
+    to {
         transform: rotate(360deg);
     }
+}
+
+/* Error message */
+.error-message {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
 }

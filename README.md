@@ -362,7 +362,7 @@ Frontend (React + Vite)
         - handleAddTask(): receives the form data and calls createTask() to send the new task to the backend.
         - Displays success or error messages after the operation.
 
-##### Retrieve Projects [x]
+##### Retrieve Task [x]
     - taskService.js: getTasks() sends a GET request to the backend to retrieve tasks belonging to a project.
     - TaskList.jsx: iterates through the tasks array using map() and renders each Task component.
     - Task.jsx: displays task information (title, description, status, and due date).
@@ -370,7 +370,7 @@ Frontend (React + Vite)
     - App.css: adds basic styling to organize each task.
 
 
-##### Update Project:  [x]
+##### Update Task:  [x]
     - updateTask(): sends a PUT request to the backend to update an existing task (/api/projects/:projectId/tasks/:taskId endpoint).
 
     - TaskForm.jsx:
@@ -387,7 +387,7 @@ Frontend (React + Vite)
         - updateTask(): calls the service to update the task in the backend.
         - getTasks(): fetches the updated task list from the backend.
 
-##### Delete Project: [x]
+##### Delete Task: [x]
     - ( /projects/:projectId/tasks/:taskId endpoint)
     - deleteTask(): sends a DELETE request to the backend to remove an existing task.
     - handleDeleteTask(): handles the deletion from ProjectTasks.jsx and updates the task list.
@@ -444,6 +444,17 @@ Frontend (React + Vite)
    - DashboardProject	Projects and project creation
    - ProjectTasks	Tasks and potential collaborators
    - Responsive Design
+
+
+#### Custom error handling [x]
+
+- useState: stores error messages.
+- handleSubmit: validates that required fields are not empty.
+- handleChange: clears the error when the user begins typing.
+- noValidate: prevents default browser validation messages from appearing.   
+
+
+#### Final tests
 
 #### Deployment:
 

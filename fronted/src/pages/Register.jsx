@@ -3,8 +3,13 @@ import { registerUser } from "../services/authService";
 
 export default function Register() {
 
-    const [error, setError] = useState("");
-    
+    const [errors, setErrors] = useState({
+        username: "",
+        email: "",
+        password: "",
+        server: ""
+    });
+
     const [success, setSuccess] = useState("");
 
     // create a state called 'form' that stores the data entered by the user
@@ -15,35 +20,84 @@ export default function Register() {
     });
 
     function handleChange(e) {
-        setForm({ ...form, [e.target.name]: e.target.value });
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+
+        // Clear the field error when the user starts typing
+        setErrors({
+            ...errors,
+            [e.target.name]: "",
+            server: ""
+        });
+
+        setSuccess("");
     }
+
 
     // handle user registration and call registerUser service
     async function handleSubmit(e) {
         e.preventDefault();
 
-        setError("");
-
-        try {
-            // send off our form data to our register route (in our backend)
-            const data = await registerUser(form);
-            console.log(data);
-                    
-        // Clear the form
-        setForm({
+        const newErrors = {
             username: "",
             email: "",
-            password: ""
-        });
+            password: "",
+            server: ""
+        };
 
-        // Display success message
-        setSuccess("Account created successfully! You can now log in using your new account.");
+        // Validate username
+        if (!form.username.trim()) {
+            newErrors.username = "Username is required.";
+        }
+
+        // Validate email
+        if (!form.email.trim()) {
+            newErrors.email = "Email is required.";
+        }
+
+        // Validate password
+        if (!form.password.trim()) {
+            newErrors.password = "Password is required.";
+        }
+
+        setErrors(newErrors);
+        setSuccess("");
+
+        // Stop submission if there are validation errors
+        if (Object.values(newErrors).some(error => error !== "")) {
+            return;
+        }
+
+        try {
+            // Send form data to the register route
+            const data = await registerUser(form);
+            console.log(data);
+
+            // Clear the form
+            setForm({
+                username: "",
+                email: "",
+                password: ""
+            });
+
+            // Display success message
+            setSuccess("Account created successfully! You can now log in using your new account.");
 
         } catch (error) {
             console.error(error.message);
-            setError(error.message);
+
+            setErrors({
+                username: "",
+                email: "",
+                password: "",
+                server: error.message
+            });
         }
     }
+
+
 
     return (
         <main className="register-container">
@@ -52,7 +106,7 @@ export default function Register() {
                 <h1>Create Your Account</h1>
                 <p>Use Pro-Tasker and start organizing your projects.</p>
 
-                <form onSubmit={handleSubmit} className="register-form">
+                <form onSubmit={handleSubmit} className="register-form" noValidate>
 
                     <div className="form-group">
                         <label htmlFor="username">Username</label>
@@ -64,7 +118,11 @@ export default function Register() {
                             type="text"
                             required
                         />
+                        {errors.username && (
+                            <p className="error-message">{errors.username}</p>
+                        )}
                     </div>
+
 
                     <div className="form-group">
                         <label htmlFor="email">Email</label>
@@ -76,7 +134,13 @@ export default function Register() {
                             type="email"
                             required
                         />
+
+                        {errors.email && (
+                            <p className="error-message">{errors.email}</p>
+                        )}
+
                     </div>
+
 
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
@@ -88,6 +152,9 @@ export default function Register() {
                             type="password"
                             required
                         />
+                        {errors.password && (
+                            <p className="error-message">{errors.password}</p>
+                        )}
                     </div>
 
                     <button type="submit" className="register-button">
@@ -95,9 +162,11 @@ export default function Register() {
                     </button>
 
                     {/* Display registration error */}
-                    {error && <p className="form-error">{error}</p>}
-                    
-                     {/* Display registration successfully */}
+                    {errors.server && (
+                        <p className="form-error">{errors.server}</p>
+                    )}
+
+                    {/* Display registration successfully */}
                     {success && <p className="form-success">{success}</p>}
 
                 </form>

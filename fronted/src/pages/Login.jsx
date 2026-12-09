@@ -8,7 +8,11 @@ export default function Login({ setUser }) {
     // use useContext to access data and functions from the context
     const { login } = useContext(AuthContext);
 
-    const [error, setError] = useState("");
+    const [errors, setErrors] = useState({
+        email: "",
+        password: "",
+        server: ""
+    });
 
     const [form, setForm] = useState({
         password: '',
@@ -18,14 +22,47 @@ export default function Login({ setUser }) {
     const navigate = useNavigate();
 
     function handleChange(e) {
-        setForm({ ...form, [e.target.name]: e.target.value });
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+
+        setErrors({
+            ...errors,
+            [e.target.name]: "",
+            server: ""
+        });
+
     }
 
     // handle user login and call loginuser login User service
     async function handleSubmit(e) {
         e.preventDefault();
 
-        setError("");
+        const newErrors = {
+            email: "",
+            password: "",
+            server: ""
+        };
+
+
+        // Validate email
+        if (!form.email.trim()) {
+            newErrors.email = "Email is required.";
+        }
+
+        // Validate password
+        if (!form.password.trim()) {
+            newErrors.password = "Password is required.";
+        }
+
+        setErrors(newErrors);
+
+        // Stop submission if there are validation errors
+        if (Object.values(newErrors).some(error => error !== "")) {
+            return;
+        }
+
 
         try {
             // send off our form data to our login route (in our backend)
@@ -36,9 +73,15 @@ export default function Login({ setUser }) {
 
             // navigate the user to the HomePage
             navigate("/")
+
         } catch (error) {
             console.error(error.message);
-            setError(error.message);
+
+            setErrors({
+                email: "",
+                password: "",
+                server: error.message
+            });
         }
     }
 
@@ -50,7 +93,7 @@ export default function Login({ setUser }) {
 
                 <p>Log in to continue managing your projects.</p>
 
-                <form onSubmit={handleSubmit} className="login-form">
+                <form onSubmit={handleSubmit} className="login-form" noValidate>
 
                     <div className="form-group">
                         <label htmlFor="email">Email</label>
@@ -62,6 +105,10 @@ export default function Login({ setUser }) {
                             type="email"
                             required
                         />
+                        {errors.email && (
+                            <p className="error-message">{errors.email}</p>
+                        )}
+
                     </div>
 
                     <div className="form-group">
@@ -74,6 +121,9 @@ export default function Login({ setUser }) {
                             type="password"
                             required
                         />
+                        {errors.password && (
+                            <p className="error-message">{errors.password}</p>
+                        )}
                     </div>
 
                     <button type="submit" className="login-button">
@@ -81,7 +131,9 @@ export default function Login({ setUser }) {
                     </button>
 
                     {/* Display Login error */}
-                    {error && <p className="form-error">{error}</p>}
+                    {errors.server && (
+                        <p className="error-message">{errors.server}</p>
+                    )}
 
                 </form>
             </section>

@@ -1,4 +1,4 @@
-import { json } from "express";
+// import { json } from "express";
 import Project from "../models/Project.js";
 import User from "../models/User.js";
 import Task from "../models/Task.js";
@@ -17,12 +17,18 @@ export const createProject = async (req, res) => {
     } catch (err) {
         console.error(err);
 
+        if (err.name === "ValidationError") {
+            return res.status(400).json({
+                message: err.message
+            });
+        }
+
         return res.status(500).json({
             message: "Error creating project."
         });
     }
 };
- 
+
 // Get all projects belonging to the logged-in user or shared with them
 export const getProjectsall = async (req, res) => {
     try {
