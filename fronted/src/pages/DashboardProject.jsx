@@ -4,6 +4,7 @@ import { createProject, getProjects, updateProject, deleteProject, addCollaborat
 import ProjectForm from "../components/Project/ProjectForm";
 import ProjectList from "../components/Project/ProjectList";
 import { getTasks } from "../services/taskService";
+import Spinner from "../components/Spinner";
 
 
 export default function DashboardProject() {
@@ -14,6 +15,9 @@ export default function DashboardProject() {
     // store error and sucess messages
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+
+    // status for the when load projects
+    const [loading, setLoading] = useState(true);
 
     // (GET )state for storing projects received from the backend
     const [projects, setProjects] = useState([]);
@@ -73,7 +77,10 @@ export default function DashboardProject() {
 
         const loadProjects = async () => {
             try {
+                setLoading(true);
+
                 const data = await getProjects(token);
+
                 // Sort projects from newest to oldest
                 const sortedProjects = [...data].sort(
                     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
@@ -84,6 +91,8 @@ export default function DashboardProject() {
 
             } catch (err) {
                 setError(err.message);
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -92,6 +101,11 @@ export default function DashboardProject() {
         }
 
     }, [token]);
+
+    
+    if (loading) {
+        return <Spinner />;
+    }
 
 
     // Handle project deletion
@@ -175,6 +189,8 @@ export default function DashboardProject() {
             };
         }
     };
+
+
 
 
     return (

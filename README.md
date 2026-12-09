@@ -124,37 +124,37 @@ http://localhost:3001
 
 #### Projects: [x]
 
-* POST /api/projects  (ok)
+* POST /api/projects  
     - Create a new project. The owner’s ID must be taken from the req.user object (provided by the auth middleware)
     and saved with the new project .
 
-* GET-all /api/projects (ok)
+* GET-all /api/projects 
     - Get all projects owned by the currently logged-in user
 
-* GET /api/projects/:id (ok)
+* GET /api/projects/:id 
     - Get a single project by its ID. This must be protected by an ownership check—a user can only get a project they own.
     
-* PUT /api/projects/:id (ok)
+* PUT /api/projects/:id 
     - Update a project. Also protected by an ownership check.
 
-* DELETE /api/projects/:id(ok)
+* DELETE /api/projects/:id
     - Delete a project. Also protected by an ownership check.
 
 #### Tasks: [x]
 
-* POST /api/projects/:projectId/tasks(ok)
+* POST /api/projects/:projectId/tasks
     - Create a new task for a specific project. Before creating the task, you must verify that the logged-in user owns the project specified by :projectId.
 
-* GET-all /api/projects/:projectId/tasks(ok)
+* GET-all /api/projects/:projectId/tasks
   - Get all the tasks of a project
 
-* GET /api/projects/:projectId/tasks/:taskId (ok)
+* GET /api/projects/:projectId/tasks/:taskId 
     - Get a specific task from a project  
 
-* PUT /api/tasks/:id (ok)
+* PUT /api/tasks/:id 
     - Update a task
     
-* DELETE /api/tasks/:id (ok)
+* DELETE /api/tasks/:id 
     - Delete a task
 
 ### Testing [x]
@@ -200,7 +200,7 @@ Frontend (React + Vite)
 
 #### Configuration [x]
 * Installation:
-* npm create vite@latest (ok)
+* npm create vite@latest 
     - react-app
     - Javascript
     - Oxlint
@@ -210,13 +210,13 @@ Frontend (React + Vite)
     - index.css
     - App.css
 
-- npm install   (install the dependencies required to run React)  (ok)
+- npm install   (install the dependencies required to run React)  
 
-- npm run dev (Start the development server) (ok)
+- npm run dev (Start the development server) 
 - The server runs at:
     http://localhost:5173
 
-- npm install react-router-dom (ok) 
+- npm install react-router-dom 
 (It allows for navigating between different pages of an application via routes, without reloading the entire page.)
 - install npm install cors (control which origins are permitted)
 
@@ -224,8 +224,8 @@ Frontend (React + Vite)
 
 ### Frontend Development [x]
 
-* implement navigation between pages and create basic code in pages (ok)
-* Configure (App.jsx) and tester the routes for pages (ok)
+* implement navigation between pages and create basic code in pages 
+* Configure (App.jsx) and tester the routes for pages 
    
    - http://localhost:5173/	                    Welcome to Pro-Tasker Project!
    - http://localhost:5173/register 	        Register
@@ -235,27 +235,27 @@ Frontend (React + Vite)
 
 
 * Create context for user and token data in React to share information between different components of an application without having to pass that information manually via props. 
-    - create context (src/context/AuthContext) (ok)
+    - create context (src/context/AuthContext) 
         - Import React tools : import { createContext, useState } from "react";
         - managing token storage in the browser using localStorage
 
-    - In main.jsx or App.jsx use (import { AuthProvider } from .....)  (ok)
+    - In main.jsx or App.jsx use (import { AuthProvider } from .....)  
       AuthProvider wraps App; therefore, the pages in our application can access the context.
 
-* configure `VITE_BASE_URL` in the `.env` file. (ok) 
+* configure `VITE_BASE_URL` in the `.env` file. 
 
 * Create service/authService.js with functions:
-    - registerUser() , register a new user (ok)
-    - loginUser() , login an existing user (ok)
+    - registerUser() , register a new user 
+    - loginUser() , login an existing user 
 
-* Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install: npm install cors, import cors from "cors";) (ok)
+* Backend - (server.js - import cors from "cors"; )Implement Express CORS middleware to control which origins are permitted to communicate with our backend. (install: npm install cors, import cors from "cors";) 
  
 #### Registration: [x]
 
-   - create HTML code for form (ok)
+   - create HTML code for form 
    - Field validation
-   - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser. (ok)
-   - Verify functionality for register with Page http://localhost:5173/register  (ok)
+   - send off our form data to our register route (in our backend) using service "../services/authService" function registerUser. 
+   - Verify functionality for register with Page http://localhost:5173/register  
 
 #### Login: [x]
 
@@ -267,7 +267,7 @@ Frontend (React + Vite)
         - const { login } = useContext(AuthContext);
 
    - send off our form data to our login route (in our backend) using service "../services/authService" function loginUser.
-   - Verify functionality for login with Page  http://localhost:5173/login (ok)
+   - Verify functionality for login with Page  http://localhost:5173/login 
 
 #### logout: [x]
     - handle user logout which is found in the AuthContext context
@@ -299,6 +299,12 @@ Frontend (React + Vite)
 
     - DashboardProject.jsx:
         - Calls getProjects(), receives the projects from the backend, and stores them in the projects state.
+        - Spinner Loading State (DashboardProject)
+            - Created reusable Spinner.jsx component to display a loading indicator.
+            - Added Spinner CSS with rotation animation.
+            - Implemented loading state using useState(true).
+            - Updated useEffect with setLoading(true) and finally { setLoading(false) }.
+            - Displayed <Spinner /> while waiting for the API response.
 
     - ProjectList.jsx:
         - Iterates through the projects array using map() and renders a Project component for each project.
@@ -307,6 +313,7 @@ Frontend (React + Vite)
     - Project.jsx:
         - Displays the data for each project.
         - Renders the Edit and Delete buttons.
+
 
 ##### Update Project: [x]
     
